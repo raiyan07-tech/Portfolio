@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Download, Mail, MapPin, Briefcase, GraduationCap, ArrowUpRight, ArrowDown } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
+import HeroBackground from './backgrounds/HeroBackground';
 
 export default function Hero() {
   const actionTabs = [
@@ -60,13 +61,26 @@ export default function Hero() {
   };
 
   return (
-    <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-28 border-b border-[#1e2433]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <motion.section
+      id="hero"
+      className="relative pt-32 pb-20 md:pt-40 md:pb-28 border-b border-[#1e2433] overflow-hidden"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      {/* Dedicated Subtle Hero Animated Background */}
+      <HeroBackground />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Professional Intro */}
-          <div className="lg:col-span-8 flex flex-col items-start text-left space-y-6">
+          <motion.div
+            className="lg:col-span-8 flex flex-col items-start text-left space-y-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+          >
             
             {/* Status Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#121520] border border-[#1e2433]">
@@ -150,12 +164,16 @@ export default function Hero() {
               ))}
             </motion.div>
 
-          </div>
+          </motion.div>
 
-          {/* Right Column: Profile Photo in Perfect 1:1 Square Frame */}
-          <div className="lg:col-span-4 flex justify-center lg:justify-end">
+          {/* Right Column: Profile Photo in Perfect 1:1 Square Frame with Motion */}
+          <motion.div
+            className="lg:col-span-4 flex justify-center lg:justify-end"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+          >
             <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 aspect-square">
-              
               {/* Perfect 1:1 Square Frame with clean solid blue border */}
               <div className="w-full h-full rounded-lg bg-[#121520] border-2 border-[#2563eb] p-2 shadow-lg">
                 <div className="w-full h-full rounded overflow-hidden bg-[#090a0f] relative">
@@ -174,13 +192,11 @@ export default function Hero() {
                   Md Raiyan Iqbal • Software Developer
                 </span>
               </div>
-
             </div>
-          </div>
+          </motion.div>
 
         </div>
-
       </div>
-    </section>
+    </motion.section>
   );
 }

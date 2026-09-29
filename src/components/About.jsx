@@ -1,4 +1,6 @@
+import { motion } from 'motion/react';
 import { User, Target, Globe, CheckCircle, ShieldCheck } from 'lucide-react';
+import AboutBackground from './backgrounds/AboutBackground';
 
 export default function About() {
   const softSkills = [
@@ -15,11 +17,27 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.section
+      id="about"
+      className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f] relative overflow-hidden"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      {/* Dedicated Subtle About Animated Background */}
+      <AboutBackground />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-12">
+        <motion.div
+          className="max-w-3xl mb-12"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+        >
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
             <User className="w-4 h-4" />
             <span>Candidate Overview</span>
@@ -28,16 +46,25 @@ export default function About() {
             ABOUT ME
           </h2>
           <div className="w-12 h-1 bg-[#2563eb] mt-3" />
-        </div>
+        </motion.div>
 
         {/* Two-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* Left Column: Narrative Summary & Career Objective */}
-          <div className="lg:col-span-7 space-y-6">
-            
+          <motion.div
+            className="lg:col-span-7 space-y-6"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
             {/* Career Objective Card */}
-            <div className="p-6 sm:p-7 rounded-lg bg-[#121520] border border-[#1e2433]">
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="p-6 sm:p-7 rounded-lg bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] transition-colors"
+            >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-3">
                 <Target className="w-4 h-4" />
                 <span>Career Objective</span>
@@ -47,10 +74,14 @@ export default function About() {
                 position to gain practical experience, develop technical proficiency, and enhance communication and
                 teamwork skills in a professional environment.
               </p>
-            </div>
+            </motion.div>
 
             {/* Profile Summary Card */}
-            <div className="p-6 sm:p-7 rounded-lg bg-[#121520] border border-[#1e2433] space-y-4">
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="p-6 sm:p-7 rounded-lg bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] transition-colors space-y-4"
+            >
               <h3 className="font-lovelo text-xl font-bold text-white tracking-wide">
                 PROFILE SUMMARY
               </h3>
@@ -63,15 +94,23 @@ export default function About() {
                 back-end architecture, and blockchain fundamentals. Eager to apply and further develop practical software
                 development skills through an internship or entry-level opportunity.
               </p>
-            </div>
-
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Right Column: Spoken Languages & Professional Competencies */}
-          <div className="lg:col-span-5 space-y-6">
-            
+          <motion.div
+            className="lg:col-span-5 space-y-6"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+          >
             {/* Spoken Languages */}
-            <div className="p-6 rounded-lg bg-[#121520] border border-[#1e2433]">
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="p-6 rounded-lg bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] transition-colors"
+            >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-4">
                 <Globe className="w-4 h-4" />
                 <span>Languages</span>
@@ -87,10 +126,14 @@ export default function About() {
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
             {/* Core Professional Strengths */}
-            <div className="p-6 rounded-lg bg-[#121520] border border-[#1e2433]">
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="p-6 rounded-lg bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] transition-colors"
+            >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-4">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Professional Attributes</span>
@@ -106,13 +149,11 @@ export default function About() {
                   </div>
                 ))}
               </div>
-            </div>
-
-          </div>
+            </motion.div>
+          </motion.div>
 
         </div>
-
       </div>
-    </section>
+    </motion.section>
   );
 }

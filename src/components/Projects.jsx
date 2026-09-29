@@ -1,5 +1,7 @@
-import { ExternalLink, FolderGit2, CheckCircle2, Code, Terminal, Database } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ExternalLink, FolderGit2, CheckCircle2 } from 'lucide-react';
 import { GithubIcon } from './Icons';
+import ProjectsBackground from './backgrounds/ProjectsBackground';
 
 export default function Projects() {
   const projects = [
@@ -58,11 +60,27 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.section
+      id="projects"
+      className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f] relative overflow-hidden"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      {/* Dedicated Subtle Projects Circuit-Inspired Background */}
+      <ProjectsBackground />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-12">
+        <motion.div
+          className="max-w-3xl mb-12"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+        >
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
             <FolderGit2 className="w-4 h-4" />
             <span>Technical Portfolio</span>
@@ -71,16 +89,21 @@ export default function Projects() {
             FEATURED PROJECTS
           </h2>
           <div className="w-12 h-1 bg-[#2563eb] mt-3" />
-        </div>
+        </motion.div>
 
         {/* Projects Grid */}
         <div className="space-y-8">
           {projects.map((project, idx) => (
-            <article
+            <motion.article
               key={idx}
               className={`p-6 sm:p-8 rounded-lg bg-[#121520] border transition-colors ${
                 project.featured ? 'border-[#2563eb]' : 'border-[#1e2433] hover:border-[#3b82f6]'
               }`}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              whileHover={{ y: -3 }}
             >
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
                 
@@ -145,34 +168,38 @@ export default function Projects() {
                 {/* Right: Actions */}
                 <div className="flex lg:flex-col items-center gap-3 shrink-0 pt-4 lg:pt-0">
                   {project.liveUrl && (
-                    <a
+                    <motion.a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-[#2563eb] text-white hover:bg-[#1d4ed8] transition-colors shadow-sm w-full sm:w-auto"
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>Live Site</span>
-                    </a>
+                    </motion.a>
                   )}
 
-                  <a
+                  <motion.a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-[#090a0f] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors w-full sm:w-auto"
                   >
                     <GithubIcon className="w-4 h-4" />
                     <span>Source Code</span>
-                  </a>
+                  </motion.a>
                 </div>
 
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
       </div>
-    </section>
+    </motion.section>
   );
 }

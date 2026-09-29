@@ -1,5 +1,7 @@
 import { ArrowUp, Mail, Phone, MapPin } from 'lucide-react';
 import { LinkedinIcon, GithubIcon, TwitterXIcon } from './Icons';
+import FooterBackground from './backgrounds/FooterBackground';
+import { motion } from 'motion/react';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -7,8 +9,15 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#050608] border-t border-[#1e2433] py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="relative bg-[#050608] border-t border-[#1e2433] py-12 overflow-hidden">
+      <FooterBackground />
+      <motion.div
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-50px' }}
+        transition={{ duration: 0.6 }}
+      >
         
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-[#1e2433]">
           
@@ -100,7 +109,7 @@ export default function Footer() {
           </div>
         </div>
 
-      </div>
+      </motion.div>
     </footer>
   );
 }

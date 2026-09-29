@@ -1,4 +1,3 @@
-import DynamicBackground from './components/DynamicBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -15,9 +14,6 @@ import Footer from './components/Footer';
 export default function App() {
   return (
     <div className="relative min-h-screen bg-[#090a0f] text-[#f1f5f9] font-body selection:bg-[#2563eb] selection:text-[#ffffff]">
-      {/* Restrained Dynamic Constellation Background (NO gradients, solid black & blue) */}
-      <DynamicBackground />
-
       {/* Sticky Navigation Header */}
       <Navbar />
 

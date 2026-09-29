@@ -1,4 +1,6 @@
+import { motion } from 'motion/react';
 import { Trophy, Flame, Globe, Code2 } from 'lucide-react';
+import AchievementsBackground from './backgrounds/AchievementsBackground';
 
 export default function Achievements() {
   const achievements = [
@@ -32,11 +34,27 @@ export default function Achievements() {
   ];
 
   return (
-    <section id="achievements" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.section
+      id="achievements"
+      className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f] relative overflow-hidden"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      {/* Dedicated Subtle Achievements Background */}
+      <AchievementsBackground />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-12">
+        <motion.div
+          className="max-w-3xl mb-12"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+        >
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
             <Trophy className="w-4 h-4" />
             <span>Honors &amp; Milestones</span>
@@ -45,14 +63,20 @@ export default function Achievements() {
             ACHIEVEMENTS &amp; CREDENTIALS
           </h2>
           <div className="w-12 h-1 bg-[#2563eb] mt-3" />
-        </div>
+        </motion.div>
 
         {/* Achievements Grid - Responsive 3-column layout */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {achievements.map((item, idx) => (
-            <div
+            <motion.div
               key={idx}
               className="p-6 sm:p-7 rounded-lg bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] transition-colors flex flex-col justify-between"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.98 }}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -81,11 +105,11 @@ export default function Achievements() {
                 <span>Status: Verified</span>
                 <span className="text-white font-medium">{item.period}</span>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
       </div>
-    </section>
+    </motion.section>
   );
 }

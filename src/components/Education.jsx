@@ -1,4 +1,6 @@
+import { motion } from 'motion/react';
 import { GraduationCap, Calendar, MapPin, BookOpen } from 'lucide-react';
+import EducationBackground from './backgrounds/EducationBackground';
 
 export default function Education() {
   const educationList = [
@@ -45,11 +47,27 @@ export default function Education() {
   ];
 
   return (
-    <section id="education" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.section
+      id="education"
+      className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f] relative overflow-hidden"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      {/* Dedicated Subtle Education Structured Background */}
+      <EducationBackground />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-12">
+        <motion.div
+          className="max-w-3xl mb-12"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+        >
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
             <GraduationCap className="w-4 h-4" />
             <span>Academic Background</span>
@@ -58,14 +76,20 @@ export default function Education() {
             EDUCATION
           </h2>
           <div className="w-12 h-1 bg-[#2563eb] mt-3" />
-        </div>
+        </motion.div>
 
         {/* Timeline List */}
         <div className="max-w-4xl space-y-8">
           {educationList.map((edu, idx) => (
-            <div
+            <motion.div
               key={idx}
               className="p-6 sm:p-8 rounded-lg bg-[#121520] border border-[#1e2433] transition-colors hover:border-[#3b82f6]"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.98 }}
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
                 <div>
@@ -119,11 +143,11 @@ export default function Education() {
                 </div>
               </div>
 
-            </div>
+            </motion.div>
           ))}
         </div>
 
       </div>
-    </section>
+    </motion.section>
   );
 }

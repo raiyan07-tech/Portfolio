@@ -1,14 +1,31 @@
-import { FileText, Download, ExternalLink, Check, Mail, Phone, MapPin } from 'lucide-react';
+import { motion } from 'motion/react';
+import { FileText, Download, ExternalLink, Mail, Phone, MapPin } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from './Icons';
+import ResumeBackground from './backgrounds/ResumeBackground';
 
 export default function ResumeSummary() {
   return (
-    <section id="resume" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.section
+      id="resume"
+      className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f] relative overflow-hidden"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      {/* Dedicated Subtle Resume Background */}
+      <ResumeBackground />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+          >
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
               <FileText className="w-4 h-4" />
               <span>Curriculum Vitae</span>
@@ -17,33 +34,43 @@ export default function ResumeSummary() {
               RESUME &amp; SUMMARY
             </h2>
             <div className="w-12 h-1 bg-[#2563eb] mt-3" />
-          </div>
+          </motion.div>
 
-          {/* Action Buttons */}
+          {/* Action Buttons with Motion */}
           <div className="flex flex-wrap items-center gap-3">
-            <a
+            <motion.a
               href="/assets/Md_Raiyan_Iqbal_Resume.pdf"
               download="Md_Raiyan_Iqbal_Resume.pdf"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-[#2563eb] text-white hover:bg-[#1d4ed8] transition-colors shadow-sm"
             >
               <Download className="w-4 h-4" />
               <span>Download PDF</span>
-            </a>
+            </motion.a>
 
-            <a
+            <motion.a
               href="/assets/Md_Raiyan_Iqbal_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
               <span>Open Fullscreen</span>
-            </a>
+            </motion.a>
           </div>
         </div>
 
         {/* ATS-Structured Resume Card */}
-        <div className="max-w-4xl mx-auto p-6 sm:p-10 rounded-lg bg-[#121520] border border-[#1e2433] space-y-8 font-body">
+        <motion.div
+          className="max-w-4xl mx-auto p-6 sm:p-10 rounded-lg bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] transition-colors space-y-8 font-body"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
           
           {/* Header Contact Block */}
           <div className="border-b border-[#1e2433] pb-6">
@@ -207,9 +234,9 @@ export default function ResumeSummary() {
             </div>
           </div>
 
-        </div>
+        </motion.div>
 
       </div>
-    </section>
+    </motion.section>
   );
 }

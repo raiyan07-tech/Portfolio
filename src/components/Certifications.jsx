@@ -1,5 +1,7 @@
 import { useState, useRef } from 'react';
+import { motion } from 'motion/react';
 import { Award, CheckCircle2, ShieldCheck, ChevronLeft, ChevronRight, Info, RotateCw, Calendar, KeyRound } from 'lucide-react';
+import CertificationsBackground from './backgrounds/CertificationsBackground';
 
 export default function Certifications() {
   const [flippedCards, setFlippedCards] = useState({});
@@ -71,12 +73,27 @@ export default function Certifications() {
   };
 
   return (
-    <section id="certifications" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.section
+      id="certifications"
+      className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f] relative overflow-hidden"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      {/* Dedicated Subtle Certifications Background */}
+      <CertificationsBackground />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+          >
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
               <Award className="w-4 h-4" />
               <span>Verified Qualifications</span>
@@ -85,7 +102,7 @@ export default function Certifications() {
               CERTIFICATIONS &amp; CREDENTIALS
             </h2>
             <div className="w-12 h-1 bg-[#2563eb] mt-3" />
-          </div>
+          </motion.div>
 
           {/* Navigation Scroll Buttons */}
           <div className="flex items-center gap-2 self-start md:self-end">
@@ -94,14 +111,14 @@ export default function Certifications() {
             </span>
             <button
               onClick={() => scroll('left')}
-              className="p-2.5 rounded bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors"
+              className="p-2.5 rounded bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors cursor-pointer"
               aria-label="Scroll left"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={() => scroll('right')}
-              className="p-2.5 rounded bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors"
+              className="p-2.5 rounded bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors cursor-pointer"
               aria-label="Scroll right"
             >
               <ChevronRight className="w-5 h-5" />
@@ -117,13 +134,19 @@ export default function Certifications() {
           role="region"
           aria-label="Scrollable certifications flash cards"
         >
-          {certs.map((cert) => {
+          {certs.map((cert, idx) => {
             const isFlipped = !!flippedCards[cert.id];
 
             return (
-              <div
+              <motion.div
                 key={cert.id}
                 className="flashcard-scroll-item min-h-[360px]"
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <div
                   className={`w-full h-full rounded-lg bg-[#121520] border border-[#1e2433] p-6 flex flex-col justify-between transition-colors hover:border-[#3b82f6] ${
@@ -225,12 +248,12 @@ export default function Certifications() {
                     </div>
                   )}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
 
       </div>
-    </section>
+    </motion.section>
   );
 }

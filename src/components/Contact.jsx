@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Send, Copy, Check, ExternalLink } from 'lucide-react';
 import { LinkedinIcon, GithubIcon, TwitterXIcon } from './Icons';
+import ContactBackground from './backgrounds/ContactBackground';
 
 export default function Contact() {
   const [copiedKey, setCopiedKey] = useState(null);
@@ -95,11 +97,27 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.section
+      id="contact"
+      className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f] relative overflow-hidden"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      {/* Dedicated Subtle Contact Network Background */}
+      <ContactBackground />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-12">
+        <motion.div
+          className="max-w-3xl mb-12"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+        >
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
             <Mail className="w-4 h-4" />
             <span>Recruiter Communication</span>
@@ -108,16 +126,22 @@ export default function Contact() {
             CONTACT &amp; PROFILES
           </h2>
           <div className="w-12 h-1 bg-[#2563eb] mt-3" />
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
-          {/* Left Column: Direct Links & Info Cards */}
+          {/* Left Column: Direct Links & Info Cards with Staggered Entrance */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {contactItems.map((item) => (
-              <div
+            {contactItems.map((item, idx) => (
+              <motion.div
                 key={item.key}
                 className="p-5 rounded-lg bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] transition-colors flex flex-col justify-between"
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -166,12 +190,18 @@ export default function Contact() {
                     </span>
                   )}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Right Column: Direct Dispatch Inquiry Form */}
-          <div className="lg:col-span-6">
+          <motion.div
+            className="lg:col-span-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+          >
             <div className="p-6 sm:p-8 rounded-lg bg-[#121520] border border-[#1e2433]">
               <h3 className="font-lovelo text-xl sm:text-2xl font-bold text-white tracking-wide mb-2">
                 SEND A DIRECT MESSAGE
@@ -247,21 +277,23 @@ export default function Contact() {
                   />
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
                   className="w-full py-3 rounded text-xs font-semibold uppercase tracking-wider bg-[#2563eb] text-white hover:bg-[#1d4ed8] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                 >
                   <Send className="w-4 h-4" />
                   <span>Send Message</span>
-                </button>
+                </motion.button>
               </form>
 
             </div>
-          </div>
+          </motion.div>
 
         </div>
 
       </div>
-    </section>
+    </motion.section>
   );
 }
