@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gold-primary: #ffd700;
+    --gold-secondary: #d4af37;
+    --blue-primary: #00d4ff;
+    --blue-deep: #1d4ed8;
+    --obsidian-bg: #050508;
+    --card-surface: #0a0e17;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #050508;
+    color: #e2e8f0;
+  }
+}
+
+.font-dragon {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+/* Draconic custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4af37, #00d4ff);
+  border-radius: 9999px;
+  border: 2px solid #050508;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffd700, #38bdf8);
+}
+
+/* Dragon scale mesh subtle background overlay */
+.bg-dragon-scales {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+                    radial-gradient(rgba(0, 212, 255, 0.06) 1px, #050508 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Glowing text effects */
+.text-glow-gold {
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(212, 175, 55, 0.25);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.25);
+}
+
+/* Metallic Gold Gradients */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fff2a3 0%, #ffd700 35%, #d4af37 60%, #b45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.blue-gradient-text {
+  background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 35%, #00d4ff 70%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-blue-gradient {
+  background: linear-gradient(135deg, #ffd700 0%, #d4af37 40%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Dragon Card Border Glow */
+.dragon-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(12, 17, 29, 0.85), rgba(7, 10, 18, 0.95));
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dragon-card:hover {
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: 0 10px 30px -10px rgba(0, 212, 255, 0.25), 0 0 20px rgba(212, 175, 55, 0.2);
+  transform: translateY(-4px);
+}
+
+/* Pulsing flame animations */
+@keyframes flamePulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.5)) drop-shadow(0 0 28px rgba(212, 175, 55, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(0, 212, 255, 0.8)) drop-shadow(0 0 45px rgba(255, 215, 0, 0.5));
+  }
+}
+
+.animate-flame-pulse {
+  animation: flamePulse 4s ease-in-out infinite;
+}
+
+@keyframes runeRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-rune-spin {
+  animation: runeRotate 40s linear infinite;
+}
