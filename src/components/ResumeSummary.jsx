@@ -1,0 +1,215 @@
+import { FileText, Download, ExternalLink, Check, Mail, Phone, MapPin } from 'lucide-react';
+import { LinkedinIcon, GithubIcon } from './Icons';
+
+export default function ResumeSummary() {
+  return (
+    <section id="resume" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
+              <FileText className="w-4 h-4" />
+              <span>Curriculum Vitae</span>
+            </div>
+            <h2 className="font-lovelo text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide">
+              RESUME &amp; SUMMARY
+            </h2>
+            <div className="w-12 h-1 bg-[#2563eb] mt-3" />
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/assets/Md_Raiyan_Iqbal_Resume.pdf"
+              download="Md_Raiyan_Iqbal_Resume.pdf"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-[#2563eb] text-white hover:bg-[#1d4ed8] transition-colors shadow-sm"
+            >
+              <Download className="w-4 h-4" />
+              <span>Download PDF</span>
+            </a>
+
+            <a
+              href="/assets/Md_Raiyan_Iqbal_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>Open Fullscreen</span>
+            </a>
+          </div>
+        </div>
+
+        {/* ATS-Structured Resume Card */}
+        <div className="max-w-4xl mx-auto p-6 sm:p-10 rounded-lg bg-[#121520] border border-[#1e2433] space-y-8 font-body">
+          
+          {/* Header Contact Block */}
+          <div className="border-b border-[#1e2433] pb-6">
+            <h3 className="font-lovelo text-3xl sm:text-4xl font-bold text-white tracking-wider mb-2">
+              MD RAIYAN IQBAL
+            </h3>
+            <p className="text-sm font-medium text-[#3b82f6] mb-3">
+              Computer Science &amp; Engineering Undergraduate • Full-Stack &amp; Backend Developer
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#cbd5e1]">
+              <span className="flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#3b82f6]" />
+                Kolkata, West Bengal, India
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-[#3b82f6]" />
+                +91 6291023900
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Mail className="w-3.5 h-3.5 text-[#3b82f6]" />
+                mdraiyaniqbal097@gmail.com
+              </span>
+              <a
+                href="https://linkedin.com/in/md-raiyan-iqbal-120546401"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-[#3b82f6] hover:underline"
+              >
+                <LinkedinIcon className="w-3.5 h-3.5" />
+                LinkedIn Profile
+              </a>
+              <a
+                href="https://github.com/raiyan07-tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-[#3b82f6] hover:underline"
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+                GitHub Profile
+              </a>
+            </div>
+          </div>
+
+          {/* Section: Profile Summary */}
+          <div>
+            <h4 className="font-lovelo text-base font-bold text-white tracking-wider uppercase mb-2 border-b border-[#1e2433] pb-1">
+              Profile Summary
+            </h4>
+            <p className="text-sm text-[#cbd5e1] leading-relaxed">
+              Third-year B.Tech Computer Science &amp; Engineering student with a foundation in full-stack and
+              back-end web development, including JavaScript, React.js, Java, and Spring Boot. Familiar with
+              relational databases (SQL, Oracle DB), REST API development, back-end architecture, and blockchain
+              fundamentals. Eager to apply and further develop practical software development skills through an
+              internship or entry-level opportunity.
+            </p>
+          </div>
+
+          {/* Section: Education */}
+          <div>
+            <h4 className="font-lovelo text-base font-bold text-white tracking-wider uppercase mb-3 border-b border-[#1e2433] pb-1">
+              Education
+            </h4>
+            <div className="space-y-4 text-xs sm:text-sm">
+              <div>
+                <div className="flex justify-between font-semibold text-white">
+                  <span>Aliah University, Kolkata</span>
+                  <span className="text-[#94a3b8]">2024 – 2028 | Pursuing 3rd Year</span>
+                </div>
+                <div className="text-[#3b82f6] text-xs">
+                  Bachelor of Technology (B.Tech) in Computer Science and Engineering
+                </div>
+              </div>
+
+              <div>
+                <div className="flex justify-between font-semibold text-white">
+                  <span>Albany Hall Public School, Kolkata</span>
+                  <span className="text-[#94a3b8]">2023 – 2024</span>
+                </div>
+                <div className="text-[#cbd5e1] text-xs">
+                  12th Standard, ISC (Science Stream) — Score: 64%
+                </div>
+              </div>
+
+              <div>
+                <div className="flex justify-between font-semibold text-white">
+                  <span>Albany Hall Public School, Kolkata</span>
+                  <span className="text-[#94a3b8]">2021 – 2022</span>
+                </div>
+                <div className="text-[#cbd5e1] text-xs">
+                  10th Standard, ICSE (Science Stream) — Score: 71.8%
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Section: Technical Skills */}
+          <div>
+            <h4 className="font-lovelo text-base font-bold text-white tracking-wider uppercase mb-3 border-b border-[#1e2433] pb-1">
+              Technical Skills
+            </h4>
+            <div className="space-y-2 text-xs sm:text-sm text-[#cbd5e1]">
+              <div>
+                <strong className="text-white">Languages &amp; Frameworks:</strong> JavaScript, React.js, Java, Spring Boot, Python, HTML5, CSS3.
+              </div>
+              <div>
+                <strong className="text-white">Databases:</strong> SQL, Oracle DB.
+              </div>
+              <div>
+                <strong className="text-white">Concepts:</strong> REST API Development, Back-End Architecture, Blockchain Fundamentals, Data Structures &amp; Algorithms, Object-Oriented Programming (OOP).
+              </div>
+            </div>
+          </div>
+
+          {/* Section: Projects */}
+          <div>
+            <h4 className="font-lovelo text-base font-bold text-white tracking-wider uppercase mb-3 border-b border-[#1e2433] pb-1">
+              Projects
+            </h4>
+            <div>
+              <div className="flex justify-between font-semibold text-white text-xs sm:text-sm">
+                <span>F1 Telemetry Dashboard – Formula 1 Data Visualisation Website</span>
+                <span className="text-[#94a3b8]">Personal Project (Early College)</span>
+              </div>
+              <ul className="list-disc list-inside mt-2 space-y-1 text-xs sm:text-sm text-[#cbd5e1]">
+                <li>Handled back-end development for an interactive F1 data-visualisation dashboard covering driver profiles, circuit maps, lap-time analysis, telemetry, pit stops, and performance comparisons.</li>
+                <li>Built the data layer using Python, FastAPI, and the FastF1 library to fetch and serve real Formula 1 session data to a JavaScript/Chart.js front end.</li>
+                <li>Tech stack: HTML5, CSS3, JavaScript, Node.js, Chart.js (frontend); Python, FastAPI, FastF1 (backend); deployed via GitHub Pages and Render.</li>
+              </ul>
+              <div className="mt-2 text-xs">
+                <span className="text-[#94a3b8]">Live Site: </span>
+                <a
+                  href="https://tabrezleo77.github.io/f1--website"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#3b82f6] hover:underline"
+                >
+                  tabrezleo77.github.io/f1--website
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Section: Certifications */}
+          <div>
+            <h4 className="font-lovelo text-base font-bold text-white tracking-wider uppercase mb-3 border-b border-[#1e2433] pb-1">
+              Certifications
+            </h4>
+            <div className="space-y-2 text-xs sm:text-sm text-[#cbd5e1]">
+              <div className="flex justify-between">
+                <span>• Introduction to Generative AI</span>
+                <span className="text-[#94a3b8]">Issued: 4th Aug 2026 (Code: 10557708)</span>
+              </div>
+              <div className="flex justify-between">
+                <span>• Introduction to Prompt Engineering with GitHub Copilot</span>
+                <span className="text-[#94a3b8]">Issued: 11th Aug 2026 (Code: 10589109)</span>
+              </div>
+              <div className="flex justify-between">
+                <span>• Fundamentals of DevOps on AWS</span>
+                <span className="text-[#94a3b8]">Issued: 17th Aug 2026 (Code: 10612202)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
+}

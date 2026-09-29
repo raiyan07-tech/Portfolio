@@ -1,130 +1,159 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Flame, FileText, Sparkles, Compass } from 'lucide-react';
+import { Menu, X, FileText, ArrowUpRight } from 'lucide-react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      setScrolled(window.scrollY > 20);
+
+      // Section scrollspy
+      const sections = [
+        'hero',
+        'about',
+        'skills',
+        'experience',
+        'education',
+        'projects',
+        'certifications',
+        'achievements',
+        'resume',
+        'contact',
+      ];
+
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 140 && rect.bottom >= 140) {
+            setActiveSection(sectionId);
+            break;
+          }
+        }
+      }
     };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills & Arsenal', href: '#skills' },
-    { name: 'Explore Links', href: '#socials', highlighted: true },
-    { name: 'Certifications', href: '#certifications' },
-    { name: 'Education', href: '#education' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'About', href: '#about', id: 'about' },
+    { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'Experience', href: '#experience', id: 'experience' },
+    { name: 'Education', href: '#education', id: 'education' },
+    { name: 'Projects', href: '#projects', id: 'projects' },
+    { name: 'Certifications', href: '#certifications', id: 'certifications' },
+    { name: 'Achievements', href: '#achievements', id: 'achievements' },
+    { name: 'Resume', href: '#resume', id: 'resume' },
+    { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#050508]/85 backdrop-blur-md border-b border-[#d4af37]/20 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.8)]'
-          : 'bg-transparent py-5'
+          ? 'bg-[#090a0f] border-b border-[#1e2433] py-3 shadow-md'
+          : 'bg-[#090a0f]/90 backdrop-blur-sm border-b border-[#1e2433]/50 py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand / Dragon Crest */}
+        
+        {/* Brand Name in Lovelo */}
         <a
-          href="#"
-          className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d4ff] rounded-lg p-1"
+          href="#hero"
+          className="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] rounded py-1"
+          aria-label="Md Raiyan Iqbal Home"
         >
-          <div className="relative w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-[#d4af37] via-[#00d4ff] to-[#ffd700] shadow-[0_0_15px_rgba(212,175,55,0.4)] group-hover:shadow-[0_0_25px_rgba(0,212,255,0.6)] transition-all duration-300">
-            <img
-              src="/assets/dragon_emblem_sigil.jpg"
-              alt="Dragon Sigil Emblem"
-              className="w-full h-full object-cover rounded-full"
-            />
+          <div className="w-8 h-8 rounded bg-[#2563eb] text-white flex items-center justify-center font-lovelo text-sm font-bold shadow-sm">
+            RI
           </div>
           <div className="flex flex-col">
-            <span className="font-dragon tracking-wider text-base sm:text-lg font-bold gold-gradient-text group-hover:brightness-125 transition-all">
+            <span className="font-lovelo text-base sm:text-lg font-bold tracking-wider text-white">
               MD RAIYAN IQBAL
             </span>
-            <span className="text-[10px] tracking-widest uppercase text-[#38bdf8] flex items-center gap-1 font-mono">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00d4ff] animate-ping" />
-              Draconic Portfolio
+            <span className="text-[11px] font-body text-[#94a3b8] -mt-0.5">
+              Software Developer • B.Tech CSE
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
-                link.highlighted
-                  ? 'text-[#ffd700] bg-gradient-to-r from-[#d4af37]/15 to-[#00d4ff]/15 border border-[#d4af37]/40 hover:border-[#ffd700] hover:shadow-[0_0_15px_rgba(255,215,0,0.3)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              {link.name}
-            </a>
-          ))}
+        <nav className="hidden xl:flex items-center gap-1 font-body text-sm" aria-label="Main Navigation">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`px-3 py-1.5 rounded transition-colors ${
+                  isActive
+                    ? 'text-white bg-[#1e2433] font-medium border border-[#2563eb]'
+                    : 'text-[#cbd5e1] hover:text-white hover:bg-[#121520]'
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Desktop Action Buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Desktop Actions */}
+        <div className="hidden sm:flex items-center gap-3">
           <a
             href="/assets/Md_Raiyan_Iqbal_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-gradient-to-r from-[#d4af37] via-[#f59e0b] to-[#ffd700] text-black shadow-[0_0_15px_rgba(212,175,55,0.4)] hover:shadow-[0_0_25px_rgba(255,215,0,0.7)] hover:scale-105 transition-all duration-300"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded text-xs font-semibold uppercase tracking-wider bg-[#2563eb] text-white hover:bg-[#1d4ed8] transition-colors shadow-sm"
           >
             <FileText className="w-3.5 h-3.5" />
-            <span>Resume / CV</span>
+            <span>Resume</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {/* Mobile menu trigger */}
+        {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg text-slate-300 hover:text-white bg-[#0e1626] border border-[#d4af37]/30 focus:outline-none"
-          aria-label="Toggle Navigation Menu"
+          className="xl:hidden p-2 rounded bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
+          aria-expanded={mobileMenuOpen}
+          aria-label="Toggle mobile menu"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6 text-[#ffd700]" /> : <Menu className="w-6 h-6 text-[#00d4ff]" />}
+          {mobileMenuOpen ? <X className="w-5 h-5 text-[#3b82f6]" /> : <Menu className="w-5 h-5" />}
         </button>
+
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#070a12]/95 backdrop-blur-xl border-b border-[#d4af37]/20 px-6 py-6 transition-all animate-fadeIn">
-          <div className="flex flex-col gap-3">
+        <div className="xl:hidden bg-[#0d0f17] border-b border-[#1e2433] px-6 py-5 shadow-xl">
+          <nav className="flex flex-col gap-1 font-body">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`py-2.5 px-3 rounded-lg text-base font-medium flex items-center justify-between ${
-                  link.highlighted
-                    ? 'text-[#ffd700] bg-[#d4af37]/10 border border-[#d4af37]/30'
-                    : 'text-slate-200 hover:bg-white/5'
-                }`}
+                className="py-2.5 px-3 rounded text-sm text-[#cbd5e1] hover:text-white hover:bg-[#121520] transition-colors"
               >
-                <span>{link.name}</span>
-                {link.highlighted && <Compass className="w-4 h-4 text-[#00d4ff]" />}
+                {link.name}
               </a>
             ))}
-            <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
+            <div className="pt-3 mt-2 border-t border-[#1e2433]">
               <a
                 href="/assets/Md_Raiyan_Iqbal_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-gradient-to-r from-[#d4af37] to-[#00d4ff] text-black font-semibold text-sm"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-[#2563eb] text-white hover:bg-[#1d4ed8] transition-colors"
               >
                 <FileText className="w-4 h-4" />
-                <span>View Full Resume</span>
+                <span>View Full Resume (PDF)</span>
               </a>
             </div>
-          </div>
+          </nav>
         </div>
       )}
     </header>

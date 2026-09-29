@@ -1,121 +1,233 @@
-import { Award, CheckCircle2, ShieldCheck, Sparkles, ExternalLink } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Award, CheckCircle2, ShieldCheck, ChevronLeft, ChevronRight, Info, RotateCw, Calendar, KeyRound } from 'lucide-react';
 
 export default function Certifications() {
+  const [flippedCards, setFlippedCards] = useState({});
+  const scrollRef = useRef(null);
+
   const certs = [
     {
+      id: 'genai',
       title: 'Introduction to Generative AI',
-      issuer: 'Industry Recognized Certification',
+      issuer: 'Technical Credential Authority',
       issueDate: '4th Aug 2026',
       certCode: '10557708',
-      description:
-        'Covers the architectural foundations of generative models, transformer architectures, large language models (LLMs), and practical generative AI applications.',
-      tags: ['Generative AI', 'Deep Learning', 'LLMs', 'Neural Networks'],
-      accent: '#ffd700',
-      badgeColor: 'border-[#ffd700]/40 text-[#ffd700]',
+      summary:
+        'Fundamental concepts of generative AI models, transformer architectures, large language models (LLMs), and practical generative implementations.',
+      curriculum: [
+        'Architecture and mechanics of generative artificial intelligence',
+        'Large Language Models (LLMs) and transformer foundation models',
+        'Practical considerations for model deployment and ethical AI safety',
+        'Application design leveraging generative inference services'
+      ],
+      tags: ['Generative AI', 'LLMs', 'Transformer Models', 'Deep Learning'],
     },
     {
+      id: 'copilot',
       title: 'Introduction to Prompt Engineering with GitHub Copilot',
-      issuer: 'GitHub / Microsoft Ecosystem',
+      issuer: 'GitHub / Developer Productivity Certification',
       issueDate: '11th Aug 2026',
       certCode: '10589109',
-      description:
-        'Advanced prompt framing, zero-shot and few-shot conditioning, AI-assisted code generation, test automation, and contextual pair programming workflows.',
+      summary:
+        'Advanced prompt engineering techniques, zero-shot and few-shot formatting, AI-assisted code generation, and IDE copilot workflows.',
+      curriculum: [
+        'Structured prompt construction and context framing techniques',
+        'Zero-shot, one-shot, and few-shot prompt formulation',
+        'AI-assisted software design, testing, and algorithmic refactoring',
+        'Developer velocity and pair-programming best practices'
+      ],
       tags: ['Prompt Engineering', 'GitHub Copilot', 'Dev Productivity', 'Context Framing'],
-      accent: '#00d4ff',
-      badgeColor: 'border-[#00d4ff]/40 text-[#00d4ff]',
     },
     {
+      id: 'awsdevops',
       title: 'Fundamentals of DevOps on AWS',
       issuer: 'Amazon Web Services (AWS)',
       issueDate: '17th Aug 2026',
       certCode: '10612202',
-      description:
-        'Core CI/CD deployment pipelines, AWS cloud infrastructure, containerization, infrastructure as code concepts, and cloud reliability standards.',
-      tags: ['AWS Cloud', 'DevOps', 'CI/CD Pipelines', 'Cloud Architecture'],
-      accent: '#ffd700',
-      badgeColor: 'border-[#ffd700]/40 text-[#ffd700]',
+      summary:
+        'Core concepts of cloud deployment pipelines, CI/CD automation, AWS cloud services, and infrastructure reliability standards.',
+      curriculum: [
+        'Continuous Integration and Continuous Deployment (CI/CD) pipelines',
+        'AWS cloud infrastructure components and core services',
+        'Containerization basics, build automation, and environment consistency',
+        'Monitoring, logging, and operational excellence in the cloud'
+      ],
+      tags: ['AWS Cloud', 'DevOps', 'CI/CD Pipelines', 'Cloud Infrastructure'],
     },
   ];
 
+  const toggleFlip = (id) => {
+    setFlippedCards((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
+
+  const scroll = (direction) => {
+    if (scrollRef.current) {
+      const scrollAmount = direction === 'left' ? -340 : 340;
+      scrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section id="certifications" className="py-24 relative z-10">
+    <section id="certifications" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0a0f1d] border border-[#d4af37]/40 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-            <Award className="w-4 h-4 text-[#ffd700]" />
-            <span className="text-xs uppercase tracking-widest font-mono text-[#ffd700] font-semibold">
-              Scrolls of Validation
-            </span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
+              <Award className="w-4 h-4" />
+              <span>Verified Qualifications</span>
+            </div>
+            <h2 className="font-lovelo text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide">
+              CERTIFICATIONS &amp; CREDENTIALS
+            </h2>
+            <div className="w-12 h-1 bg-[#2563eb] mt-3" />
           </div>
 
-          <h2 className="font-dragon text-3xl sm:text-5xl font-bold tracking-tight">
-            <span className="gold-gradient-text">OFFICIAL</span>{' '}
-            <span className="blue-gradient-text">CERTIFICATIONS</span>
-          </h2>
-
-          <p className="text-slate-300 text-base sm:text-lg font-light leading-relaxed">
-            Verified technical credentials validating proficiencies across Generative AI, Prompt Engineering,
-            and Cloud DevOps infrastructure.
-          </p>
+          {/* Navigation Scroll Buttons */}
+          <div className="flex items-center gap-2 self-start md:self-end">
+            <span className="text-xs text-[#94a3b8] font-body hidden sm:inline mr-2">
+              Scroll or swipe credentials
+            </span>
+            <button
+              onClick={() => scroll('left')}
+              className="p-2.5 rounded bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors"
+              aria-label="Scroll left"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => scroll('right')}
+              className="p-2.5 rounded bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors"
+              aria-label="Scroll right"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        {/* Certifications Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {certs.map((cert) => (
-            <div
-              key={cert.certCode}
-              className="group relative rounded-2xl bg-gradient-to-b from-[#0e1526]/90 to-[#070b14]/95 border border-[#d4af37]/25 p-7 hover:border-[#00d4ff]/50 transition-all duration-300 hover:-translate-y-2 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl flex flex-col justify-between"
-            >
-              {/* Ornate Wax Seal Icon */}
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#ffd700]/20 to-[#00d4ff]/20 border border-[#d4af37]/40 flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.25)]">
-                    <ShieldCheck className="w-6 h-6 text-[#ffd700]" />
-                  </div>
-                  <span className={`text-[10px] font-mono tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#050508] border ${cert.badgeColor}`}>
-                    Verified Credential
-                  </span>
-                </div>
+        {/* Scrollable Flash Cards Container */}
+        <div
+          ref={scrollRef}
+          className="flashcard-scroll-container pb-4 focus:outline-none"
+          tabIndex={0}
+          role="region"
+          aria-label="Scrollable certifications flash cards"
+        >
+          {certs.map((cert) => {
+            const isFlipped = !!flippedCards[cert.id];
 
-                <h3 className="font-dragon text-xl font-bold text-white group-hover:text-[#ffd700] transition-colors leading-snug">
-                  {cert.title}
-                </h3>
+            return (
+              <div
+                key={cert.id}
+                className="flashcard-scroll-item min-h-[360px]"
+              >
+                <div
+                  className={`w-full h-full rounded-lg bg-[#121520] border border-[#1e2433] p-6 flex flex-col justify-between transition-colors hover:border-[#3b82f6] ${
+                    isFlipped ? 'bg-[#161a26] border-[#3b82f6]' : ''
+                  }`}
+                >
+                  {!isFlipped ? (
+                    /* Front side */
+                    <div className="flex flex-col h-full justify-between space-y-4">
+                      <div>
+                        {/* Header badge & icon */}
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="w-10 h-10 rounded bg-[#090a0f] border border-[#1e2433] flex items-center justify-center">
+                            <ShieldCheck className="w-5 h-5 text-[#3b82f6]" />
+                          </div>
+                          <span className="text-[11px] font-body font-medium uppercase tracking-wider text-[#3b82f6] px-2.5 py-0.5 rounded bg-[#090a0f] border border-[#1e2433]">
+                            Verified
+                          </span>
+                        </div>
 
-                <p className="text-xs font-mono text-[#38bdf8] mt-1.5 flex items-center gap-1.5">
-                  <span>Issued: {cert.issueDate}</span>
-                </p>
+                        {/* Title in Lovelo */}
+                        <h3 className="font-lovelo text-xl font-bold text-white tracking-wide mb-2 leading-snug">
+                          {cert.title}
+                        </h3>
 
-                <p className="text-slate-300 text-xs sm:text-sm font-light leading-relaxed mt-4">
-                  {cert.description}
-                </p>
+                        {/* Metadata */}
+                        <div className="space-y-1 mb-3 font-body text-xs text-[#94a3b8]">
+                          <div className="flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-[#3b82f6]" />
+                            <span>Issued: {cert.issueDate}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <KeyRound className="w-3.5 h-3.5 text-[#3b82f6]" />
+                            <span>Code: <strong className="text-white">{cert.certCode}</strong></span>
+                          </div>
+                        </div>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 mt-5">
-                  {cert.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#070b14] text-slate-400 border border-white/5"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                        {/* Summary */}
+                        <p className="font-body text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
+                          {cert.summary}
+                        </p>
+                      </div>
+
+                      {/* Footer Actions */}
+                      <div className="pt-4 border-t border-[#1e2433]">
+                        <button
+                          onClick={() => toggleFlip(cert.id)}
+                          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded bg-[#090a0f] border border-[#1e2433] hover:border-[#3b82f6] text-xs font-semibold text-[#3b82f6] hover:text-white transition-colors cursor-pointer"
+                        >
+                          <Info className="w-3.5 h-3.5" />
+                          <span>View Curriculum Details</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    /* Back side */
+                    <div className="flex flex-col h-full justify-between space-y-4">
+                      <div>
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-xs font-semibold text-[#3b82f6] uppercase tracking-wider font-body">
+                            Curriculum Breakdown
+                          </span>
+                          <span className="text-[11px] font-body text-[#94a3b8]">
+                            Code: {cert.certCode}
+                          </span>
+                        </div>
+
+                        <ul className="space-y-2 mt-3 font-body text-xs text-[#cbd5e1]">
+                          {cert.curriculum.map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-2">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#3b82f6] shrink-0 mt-0.5" />
+                              <span className="leading-snug">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        {/* Tags */}
+                        <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-[#1e2433]">
+                          {cert.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[10px] font-body px-2 py-0.5 rounded bg-[#090a0f] text-[#cbd5e1] border border-[#1e2433]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-4 border-t border-[#1e2433]">
+                        <button
+                          onClick={() => toggleFlip(cert.id)}
+                          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded bg-[#2563eb] text-white hover:bg-[#1d4ed8] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                        >
+                          <RotateCw className="w-3.5 h-3.5" />
+                          <span>Return to Summary</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
-
-              {/* Certificate Verification Code Footer */}
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                <div className="text-[11px] font-mono text-slate-400">
-                  Code: <span className="text-[#ffd700] font-semibold">{cert.certCode}</span>
-                </div>
-                <div className="flex items-center gap-1 text-[11px] font-mono text-emerald-400">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Authenticated</span>
-                </div>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

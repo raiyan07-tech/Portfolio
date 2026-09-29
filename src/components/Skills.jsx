@@ -1,231 +1,375 @@
-import { useState } from 'react';
-import { Code, Database, Cpu, Layers, Sparkles, Flame, CheckCircle2 } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { 
+  Code, 
+  Database, 
+  Cpu, 
+  Layers, 
+  Terminal, 
+  Check, 
+  ChevronLeft, 
+  ChevronRight, 
+  RotateCw, 
+  Info 
+} from 'lucide-react';
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState('all');
-
-  const categories = [
-    { id: 'all', name: 'All Powers' },
-    { id: 'languages', name: 'Languages & Frameworks' },
-    { id: 'databases', name: 'Databases & Storage' },
-    { id: 'architecture', name: 'Architecture & Concepts' },
-  ];
+  const [activeTab, setActiveTab] = useState('all');
+  const [flippedCards, setFlippedCards] = useState({});
+  const scrollContainerRef = useRef(null);
 
   const skillsData = [
     // Languages & Frameworks
     {
+      id: 'java',
       name: 'Java',
-      category: 'languages',
-      level: 'Proficient',
-      pct: 88,
-      desc: 'Object-Oriented design, multithreading, robust core backend logic, collections framework.',
-      color: '#ffd700',
+      category: 'Languages & Frameworks',
+      categoryKey: 'languages',
+      summary: 'Core language for Object-Oriented programming, backend business logic, and multithreaded systems.',
+      details: [
+        'Object-Oriented Programming (OOP) paradigms and design patterns',
+        'Collections Framework, Generics, and Streams API',
+        'Multithreading, exception handling, and memory management',
+        'Academic and competitive algorithmic problem solving'
+      ],
+      icon: <Terminal className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
+      id: 'springboot',
       name: 'Spring Boot',
-      category: 'languages',
-      level: 'Intermediate',
-      pct: 82,
-      desc: 'Enterprise REST services, dependency injection, JPA/Hibernate, secure backend APIs.',
-      color: '#00d4ff',
+      category: 'Languages & Frameworks',
+      categoryKey: 'languages',
+      summary: 'Enterprise Java framework for building production-ready RESTful web services and backend APIs.',
+      details: [
+        'REST Controller, Service, and Repository layered architecture',
+        'Dependency Injection and Inversion of Control (IoC)',
+        'Spring Data JPA and Hibernate for ORM persistence',
+        'Application configuration and secure endpoint management'
+      ],
+      icon: <Layers className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
-      name: 'JavaScript (ES6+)',
-      category: 'languages',
-      level: 'Proficient',
-      pct: 86,
-      desc: 'Modern asynchronous programming, promises, DOM manipulation, functional paradigms.',
-      color: '#ffd700',
-    },
-    {
+      id: 'react',
       name: 'React.js',
-      category: 'languages',
-      level: 'Intermediate',
-      pct: 84,
-      desc: 'Component lifecycle, hooks, state management, SPA architecture, dynamic interfaces.',
-      color: '#00d4ff',
+      category: 'Languages & Frameworks',
+      categoryKey: 'languages',
+      summary: 'Modern component-driven library for building dynamic, responsive single-page user interfaces.',
+      details: [
+        'Functional components and React Hooks (useState, useEffect, useMemo)',
+        'State management, component lifecycle, and props flow',
+        'Client-side routing, modular UI architecture, and virtual DOM diffing',
+        'Integration with REST APIs and third-party visualization libraries'
+      ],
+      icon: <Code className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
+      id: 'javascript',
+      name: 'JavaScript (ES6+)',
+      category: 'Languages & Frameworks',
+      categoryKey: 'languages',
+      summary: 'Standard scripting language for modern frontend behavior, DOM manipulation, and asynchronous workflows.',
+      details: [
+        'ES6+ syntax: Arrow functions, destructuring, modules, and template literals',
+        'Asynchronous programming: Promises, async/await, and Fetch API',
+        'Event-driven architecture and DOM event handling',
+        'Data manipulation and JSON payload handling'
+      ],
+      icon: <Code className="w-5 h-5 text-[#3b82f6]" />,
+    },
+    {
+      id: 'python',
       name: 'Python',
-      category: 'languages',
-      level: 'Intermediate',
-      pct: 80,
-      desc: 'Backend scripting, algorithmic problem solving, data manipulation, automation.',
-      color: '#ffd700',
+      category: 'Languages & Frameworks',
+      categoryKey: 'languages',
+      summary: 'High-level versatile language utilized for backend APIs, data pipelines, and algorithm implementations.',
+      details: [
+        'FastAPI framework for asynchronous web API development',
+        'Data extraction and processing using the FastF1 library',
+        'Algorithmic problem solving and data structure scripts',
+        'Package and virtual environment management'
+      ],
+      icon: <Terminal className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
-      name: 'HTML5 & Modern CSS3',
-      category: 'languages',
-      level: 'Advanced',
-      pct: 90,
-      desc: 'Responsive semantic layout, Flexbox/Grid, Tailwind styling, glassmorphism, animations.',
-      color: '#00d4ff',
+      id: 'htmlcss',
+      name: 'HTML5 & CSS3',
+      category: 'Languages & Frameworks',
+      categoryKey: 'languages',
+      summary: 'Foundational web standards for semantic document structure and responsive, accessible styling.',
+      details: [
+        'Semantic HTML elements ensuring ATS and SEO accessibility',
+        'Modern CSS layouts: Flexbox, CSS Grid, and media queries',
+        'Tailwind CSS utility-first framework integration',
+        'Cross-browser compatibility and responsive viewport adaptation'
+      ],
+      icon: <Layers className="w-5 h-5 text-[#3b82f6]" />,
     },
 
-    // Databases & Storage
+    // Databases
     {
-      name: 'SQL (Structured Query Language)',
-      category: 'databases',
-      level: 'Proficient',
-      pct: 85,
-      desc: 'Complex JOINs, subqueries, relational schema design, transaction integrity, indexing.',
-      color: '#ffd700',
+      id: 'sql',
+      name: 'SQL',
+      category: 'Databases',
+      categoryKey: 'databases',
+      summary: 'Structured Query Language for relational database querying, schema definition, and manipulation.',
+      details: [
+        'Relational schema design, primary/foreign key constraints',
+        'Complex JOIN queries (INNER, LEFT, RIGHT, FULL)',
+        'Subqueries, aggregate functions (GROUP BY, HAVING), and views',
+        'ACID transactions and relational data normalization (1NF to 3NF)'
+      ],
+      icon: <Database className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
+      id: 'oracledb',
       name: 'Oracle DB',
-      category: 'databases',
-      level: 'Intermediate',
-      pct: 78,
-      desc: 'Relational database administration fundamentals, PL/SQL blocks, constraint models.',
-      color: '#00d4ff',
+      category: 'Databases',
+      categoryKey: 'databases',
+      summary: 'Enterprise relational database management system for secure and high-capacity data storage.',
+      details: [
+        'Enterprise database architecture and relational table management',
+        'Data integrity constraints and index creation',
+        'SQL query optimization and transaction management',
+        'Coursework-grounded academic database administration'
+      ],
+      icon: <Database className="w-5 h-5 text-[#3b82f6]" />,
     },
 
-    // Architecture & Concepts
+    // Concepts & Architecture
     {
+      id: 'restapi',
       name: 'REST API Development',
-      category: 'architecture',
-      level: 'Proficient',
-      pct: 88,
-      desc: 'HTTP protocols, RESTful endpoints, status codes, payload serialization, API security.',
-      color: '#ffd700',
+      category: 'Concepts & Architecture',
+      categoryKey: 'concepts',
+      summary: 'Designing, documenting, and implementing stateless HTTP web services.',
+      details: [
+        'HTTP verbs (GET, POST, PUT, DELETE, PATCH) and idempotent routes',
+        'HTTP status code handling (200, 201, 400, 404, 500)',
+        'JSON request/response serialization and schema contracts',
+        'Client-server decoupling and API testing using Postman'
+      ],
+      icon: <Cpu className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
+      id: 'backendarch',
       name: 'Back-End Architecture',
-      category: 'architecture',
-      level: 'Proficient',
-      pct: 84,
-      desc: 'Layered MVC patterns, service-repository layer decoupling, scalable server pipelines.',
-      color: '#00d4ff',
+      category: 'Concepts & Architecture',
+      categoryKey: 'concepts',
+      summary: 'Structural design of server-side applications for reliability, scalability, and clean separation.',
+      details: [
+        'Model-View-Controller (MVC) and layered service architectures',
+        'Separation of business logic from persistence and presentation layers',
+        'Error handling middlewares and unified response handlers',
+        'RESTful service orchestration and modular codebase design'
+      ],
+      icon: <Layers className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
+      id: 'blockchain',
       name: 'Blockchain Fundamentals',
-      category: 'architecture',
-      level: 'Foundational',
-      pct: 75,
-      desc: 'Decentralized ledgers, consensus algorithms, cryptographic hashing, smart contracts.',
-      color: '#ffd700',
+      category: 'Concepts & Architecture',
+      categoryKey: 'concepts',
+      summary: 'Theoretical and practical fundamentals of distributed ledgers and cryptographic mechanisms.',
+      details: [
+        'Decentralized ledger architecture and peer-to-peer networking',
+        'Cryptographic hashing (SHA-256) and public/private key cryptography',
+        'Consensus mechanisms (Proof of Work, Proof of Stake)',
+        'Smart contract principles and decentralized application basics'
+      ],
+      icon: <Cpu className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
+      id: 'dsa',
       name: 'Data Structures & Algorithms',
-      category: 'architecture',
-      level: 'Proficient',
-      pct: 85,
-      desc: 'Searching, sorting, tree traversals, recursion, algorithmic complexity (Big-O).',
-      color: '#00d4ff',
+      category: 'Concepts & Architecture',
+      categoryKey: 'concepts',
+      summary: 'Core algorithmic problem solving, computational complexity analysis, and data organization.',
+      details: [
+        'Linear structures: Arrays, Linked Lists, Stacks, Queues',
+        'Trees and Graphs traversal and search algorithms',
+        'Sorting & Searching: Binary Search, MergeSort, QuickSort, HeapSort',
+        'Time and space complexity evaluation using Asymptotic (Big-O) notation'
+      ],
+      icon: <Terminal className="w-5 h-5 text-[#3b82f6]" />,
     },
   ];
 
-  const filteredSkills =
-    activeCategory === 'all'
-      ? skillsData
-      : skillsData.filter((s) => s.category === activeCategory);
+  const categories = [
+    { key: 'all', label: 'All Technical Skills' },
+    { key: 'languages', label: 'Languages & Frameworks' },
+    { key: 'databases', label: 'Databases' },
+    { key: 'concepts', label: 'Concepts & Architecture' },
+  ];
+
+  const filteredSkills = activeTab === 'all'
+    ? skillsData
+    : skillsData.filter((s) => s.categoryKey === activeTab);
+
+  const toggleFlip = (id) => {
+    setFlippedCards((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
+
+  const scroll = (direction) => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = direction === 'left' ? -340 : 340;
+      scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
 
   return (
-    <section id="skills" className="py-24 relative z-10">
+    <section id="skills" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0a0f1d] border border-[#d4af37]/40 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-            <Cpu className="w-4 h-4 text-[#ffd700]" />
-            <span className="text-xs uppercase tracking-widest font-mono text-[#ffd700] font-semibold">
-              The Forge of Mastery
-            </span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
+              <Cpu className="w-4 h-4" />
+              <span>Competency Matrix</span>
+            </div>
+            <h2 className="font-lovelo text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide">
+              TECHNICAL SKILLS
+            </h2>
+            <div className="w-12 h-1 bg-[#2563eb] mt-3" />
           </div>
 
-          <h2 className="font-dragon text-3xl sm:text-5xl font-bold tracking-tight">
-            <span className="gold-gradient-text">TECHNICAL</span>{' '}
-            <span className="blue-gradient-text">ARSENAL</span>
-          </h2>
-
-          <p className="text-slate-300 text-base sm:text-lg font-light leading-relaxed">
-            A battle-tested set of languages, frameworks, and architectural principles forged through
-            academic rigor and continuous practical projects.
-          </p>
-
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
-                  activeCategory === cat.id
-                    ? 'bg-gradient-to-r from-[#d4af37] to-[#00d4ff] text-black font-semibold shadow-[0_0_20px_rgba(0,212,255,0.4)]'
-                    : 'bg-[#0d1424] text-slate-300 hover:text-white hover:bg-white/10 border border-white/10'
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
+          {/* Scroll Controls (Desktop & Mobile) */}
+          <div className="flex items-center gap-2 self-start md:self-end">
+            <span className="text-xs text-[#94a3b8] font-body hidden sm:inline mr-2">
+              Swipe or use arrows to scroll flash cards
+            </span>
+            <button
+              onClick={() => scroll('left')}
+              className="p-2.5 rounded bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors"
+              aria-label="Scroll left"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => scroll('right')}
+              className="p-2.5 rounded bg-[#121520] border border-[#1e2433] text-[#cbd5e1] hover:text-white hover:border-[#3b82f6] transition-colors"
+              aria-label="Scroll right"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
         </div>
 
-        {/* Skills Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSkills.map((skill) => (
-            <div
-              key={skill.name}
-              className="p-6 rounded-2xl bg-gradient-to-b from-[#0c1222]/90 to-[#070b14]/95 border border-[#d4af37]/20 hover:border-[#00d4ff]/50 transition-all duration-300 hover:-translate-y-1.5 shadow-[0_5px_20px_rgba(0,0,0,0.5)] backdrop-blur-md group"
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap gap-2 mb-8 font-body text-xs sm:text-sm">
+          {categories.map((cat) => (
+            <button
+              key={cat.key}
+              onClick={() => setActiveTab(cat.key)}
+              className={`px-4 py-2 rounded transition-colors font-medium cursor-pointer ${
+                activeTab === cat.key
+                  ? 'bg-[#2563eb] text-white border border-[#2563eb]'
+                  : 'bg-[#121520] text-[#cbd5e1] border border-[#1e2433] hover:text-white hover:border-[#3b82f6]'
+              }`}
             >
-              <div className="flex items-start justify-between mb-3">
-                <div>
-                  <h3 className="font-dragon text-lg font-bold text-white group-hover:text-[#ffd700] transition-colors">
-                    {skill.name}
-                  </h3>
-                  <span className="text-xs font-mono text-[#00d4ff] flex items-center gap-1 mt-0.5">
-                    <Sparkles className="w-3 h-3 text-[#ffd700]" />
-                    {skill.level}
-                  </span>
-                </div>
-                <span className="font-mono text-sm font-bold text-slate-400 group-hover:text-white transition-colors">
-                  {skill.pct}%
-                </span>
-              </div>
-
-              <p className="text-slate-300 text-xs sm:text-sm font-light leading-relaxed mb-4">
-                {skill.desc}
-              </p>
-
-              {/* Glowing Progress Bar */}
-              <div className="w-full h-1.5 bg-[#050508] rounded-full overflow-hidden border border-white/5">
-                <div
-                  className="h-full rounded-full transition-all duration-1000 group-hover:shadow-[0_0_10px_rgba(0,212,255,0.7)]"
-                  style={{
-                    width: `${skill.pct}%`,
-                    background: `linear-gradient(90deg, #d4af37, #00d4ff)`,
-                  }}
-                />
-              </div>
-            </div>
+              {cat.label}
+            </button>
           ))}
         </div>
 
-        {/* Soft Skills & Working Principles */}
-        <div className="mt-14 p-8 rounded-2xl bg-[#090e1c]/80 border border-[#00d4ff]/25 backdrop-blur-md">
-          <h4 className="font-dragon text-xl font-bold text-white mb-6 flex items-center gap-2">
-            <Flame className="w-5 h-5 text-[#00d4ff]" />
-            <span>Operational Strengths &amp; Soft Attributes</span>
-          </h4>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {[
-              { label: 'Fast Learner', sub: 'Rapid Technology Adoption' },
-              { label: 'Clear Communication', sub: 'Articulate & Cohesive' },
-              { label: 'Teamwork & Adaptability', sub: 'Cross-functional Synergy' },
-              { label: 'Analytical Problem Solver', sub: 'Root Cause Resolution' },
-            ].map((trait) => (
+        {/* Scrollable Flash-Card Container */}
+        <div
+          ref={scrollContainerRef}
+          className="flashcard-scroll-container pb-4 focus:outline-none"
+          tabIndex={0}
+          role="region"
+          aria-label="Scrollable technical skills cards"
+        >
+          {filteredSkills.map((skill) => {
+            const isFlipped = !!flippedCards[skill.id];
+
+            return (
               <div
-                key={trait.label}
-                className="p-4 rounded-xl bg-[#050508]/80 border border-white/10 hover:border-[#ffd700]/40 transition-colors"
+                key={skill.id}
+                className="flashcard-scroll-item min-h-[340px]"
               >
-                <div className="flex items-center gap-2 text-[#ffd700] mb-1">
-                  <CheckCircle2 className="w-4 h-4 text-[#00d4ff]" />
-                  <span className="font-semibold text-sm text-white">{trait.label}</span>
+                <div
+                  className={`w-full h-full rounded-lg bg-[#121520] border border-[#1e2433] p-6 flex flex-col justify-between transition-colors hover:border-[#3b82f6] ${
+                    isFlipped ? 'bg-[#161a26] border-[#3b82f6]' : ''
+                  }`}
+                >
+                  {/* Card Front Content */}
+                  {!isFlipped ? (
+                    <div className="flex flex-col h-full justify-between space-y-4">
+                      <div>
+                        {/* Header: Icon & Category */}
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="w-10 h-10 rounded bg-[#090a0f] border border-[#1e2433] flex items-center justify-center">
+                            {skill.icon}
+                          </div>
+                          <span className="text-[11px] font-body font-medium uppercase tracking-wider text-[#94a3b8] px-2 py-0.5 rounded bg-[#090a0f] border border-[#1e2433]">
+                            {skill.category}
+                          </span>
+                        </div>
+
+                        {/* Title in Lovelo */}
+                        <h3 className="font-lovelo text-xl font-bold text-white tracking-wide mb-2">
+                          {skill.name}
+                        </h3>
+
+                        {/* Summary in Google Sans */}
+                        <p className="font-body text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
+                          {skill.summary}
+                        </p>
+                      </div>
+
+                      {/* Interactive Flip Trigger */}
+                      <div className="pt-4 border-t border-[#1e2433]">
+                        <button
+                          onClick={() => toggleFlip(skill.id)}
+                          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded bg-[#090a0f] border border-[#1e2433] hover:border-[#3b82f6] text-xs font-semibold text-[#3b82f6] hover:text-white transition-colors cursor-pointer"
+                        >
+                          <Info className="w-3.5 h-3.5" />
+                          <span>View Technical Breakdown</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    /* Card Back Content (Revealed on flip / interactive toggle) */
+                    <div className="flex flex-col h-full justify-between space-y-4">
+                      <div>
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-xs font-semibold text-[#3b82f6] uppercase tracking-wider font-body">
+                            Key Competencies
+                          </span>
+                          <span className="text-[11px] font-body text-[#94a3b8]">
+                            {skill.name}
+                          </span>
+                        </div>
+
+                        <ul className="space-y-2 mt-3 font-body text-xs text-[#cbd5e1]">
+                          {skill.details.map((detail, idx) => (
+                            <li key={idx} className="flex items-start gap-2">
+                              <Check className="w-3.5 h-3.5 text-[#3b82f6] shrink-0 mt-0.5" />
+                              <span className="leading-snug">{detail}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Return Trigger */}
+                      <div className="pt-4 border-t border-[#1e2433]">
+                        <button
+                          onClick={() => toggleFlip(skill.id)}
+                          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded bg-[#2563eb] text-white hover:bg-[#1d4ed8] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                        >
+                          <RotateCw className="w-3.5 h-3.5" />
+                          <span>Return to Summary</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <div className="text-[11px] text-slate-400 font-mono">{trait.sub}</div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
       </div>

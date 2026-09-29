@@ -1,265 +1,227 @@
-import { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, Send, Copy, Check, Sparkles, Flame, Clock } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, Phone, MapPin, Send, Copy, Check, ExternalLink } from 'lucide-react';
+import { LinkedinIcon, GithubIcon, TwitterXIcon } from './Icons';
 
 export default function Contact() {
-  const [copiedType, setCopiedType] = useState(null);
+  const [copiedKey, setCopiedKey] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
-  const [currentTime, setCurrentTime] = useState('');
+  const [sent, setSent] = useState(false);
 
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      // Format time in Indian Standard Time (IST)
-      const options = {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true,
-      };
-      setCurrentTime(new Intl.DateTimeFormat('en-IN', options).format(now));
-    };
+  const contactItems = [
+    {
+      key: 'email',
+      label: 'Email Address',
+      value: 'mdraiyaniqbal097@gmail.com',
+      actionUrl: 'mailto:mdraiyaniqbal097@gmail.com',
+      actionText: 'Compose Email',
+      icon: <Mail className="w-5 h-5 text-[#3b82f6]" />,
+      copyable: true,
+    },
+    {
+      key: 'phone',
+      label: 'Phone / WhatsApp',
+      value: '+91 6291023900',
+      actionUrl: 'tel:+916291023900',
+      actionText: 'Direct Call',
+      icon: <Phone className="w-5 h-5 text-[#3b82f6]" />,
+      copyable: true,
+    },
+    {
+      key: 'location',
+      label: 'Location',
+      value: 'Kolkata, West Bengal, India',
+      actionUrl: null,
+      actionText: 'Timezone: IST (UTC+5:30)',
+      icon: <MapPin className="w-5 h-5 text-[#3b82f6]" />,
+      copyable: false,
+    },
+    {
+      key: 'linkedin',
+      label: 'LinkedIn Profile',
+      value: 'in/md-raiyan-iqbal-120546401',
+      actionUrl: 'https://linkedin.com/in/md-raiyan-iqbal-120546401',
+      actionText: 'Explore my LinkedIn',
+      icon: <LinkedinIcon className="w-5 h-5 text-[#3b82f6]" />,
+      copyable: true,
+      copyValue: 'https://linkedin.com/in/md-raiyan-iqbal-120546401',
+    },
+    {
+      key: 'github',
+      label: 'GitHub Profile',
+      value: 'github.com/raiyan07-tech',
+      actionUrl: 'https://github.com/raiyan07-tech',
+      actionText: 'Explore my GitHub',
+      icon: <GithubIcon className="w-5 h-5 text-[#3b82f6]" />,
+      copyable: true,
+      copyValue: 'https://github.com/raiyan07-tech',
+    },
+    {
+      key: 'twitter',
+      label: 'Twitter (X) Profile',
+      value: 'x.com/MdRaiyanIqbal',
+      actionUrl: 'https://x.com/MdRaiyanIqbal',
+      actionText: 'Explore my X (Twitter)',
+      icon: <TwitterXIcon className="w-5 h-5 text-[#3b82f6]" />,
+      copyable: true,
+      copyValue: 'https://x.com/MdRaiyanIqbal',
+    },
+  ];
 
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleCopy = (text, type) => {
+  const handleCopy = (text, key) => {
     navigator.clipboard.writeText(text);
-    setCopiedType(type);
-    setTimeout(() => setCopiedType(null), 2500);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2500);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    // Compose mailto link with encoded parameters
     const subject = encodeURIComponent(
-      formData.subject || `Inquiry from ${formData.name} via Draconic Portfolio`
+      formData.subject || `Inquiry from ${formData.name} regarding Software Engineering Role`
     );
     const body = encodeURIComponent(
-      `Sender: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     );
     window.location.href = `mailto:mdraiyaniqbal097@gmail.com?subject=${subject}&body=${body}`;
 
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
+    setSent(true);
+    setTimeout(() => setSent(false), 5000);
   };
 
   return (
-    <section id="contact" className="py-24 relative z-10">
-      {/* Glow Backdrop */}
-      <div className="absolute bottom-0 right-1/4 w-[600px] h-[400px] bg-gradient-to-t from-[#ffd700]/5 to-[#00d4ff]/10 blur-[130px] pointer-events-none" />
-
+    <section id="contact" className="py-20 md:py-24 border-b border-[#1e2433] bg-[#090a0f]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0a0f1d] border border-[#ffd700]/40 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-            <Flame className="w-4 h-4 text-[#ffd700]" />
-            <span className="text-xs uppercase tracking-widest font-mono text-[#ffd700] font-semibold">
-              The Dragon's Portal
-            </span>
+        <div className="max-w-3xl mb-12">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3b82f6] font-body mb-2">
+            <Mail className="w-4 h-4" />
+            <span>Recruiter Communication</span>
           </div>
-
-          <h2 className="font-dragon text-3xl sm:text-5xl font-bold tracking-tight">
-            <span className="gold-gradient-text">SUMMON</span>{' '}
-            <span className="blue-gradient-text">RAIYAN</span>
+          <h2 className="font-lovelo text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide">
+            CONTACT &amp; PROFILES
           </h2>
-
-          <p className="text-slate-300 text-base sm:text-lg font-light leading-relaxed">
-            Ready to initiate communication? Whether you have an internship opportunity, technical inquiry,
-            or collaborative idea, send a message through the dragonfire portal.
-          </p>
+          <div className="w-12 h-1 bg-[#2563eb] mt-3" />
         </div>
 
-        {/* Contact Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
-          {/* Left Column: Direct Contact Info & Location */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Email Card */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#0e1628]/90 to-[#070b14]/95 border border-[#d4af37]/25 backdrop-blur-xl shadow-lg hover:border-[#ffd700]/50 transition-all group">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#ffd700]/10 border border-[#ffd700]/30 flex items-center justify-center text-[#ffd700] shadow-[0_0_15px_rgba(255,215,0,0.2)]">
-                    <Mail className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
-                      Direct Email
-                    </span>
-                    <a
-                      href="mailto:mdraiyaniqbal097@gmail.com"
-                      className="block font-mono text-sm sm:text-base font-semibold text-white group-hover:text-[#ffd700] transition-colors"
-                    >
-                      mdraiyaniqbal097@gmail.com
-                    </a>
-                  </div>
-                </div>
-                <button
-                  onClick={() => handleCopy('mdraiyaniqbal097@gmail.com', 'email')}
-                  className="p-2.5 rounded-lg bg-[#050508] border border-white/10 text-slate-300 hover:text-[#ffd700] transition-colors"
-                  title="Copy email address"
-                  aria-label="Copy email"
-                >
-                  {copiedType === 'email' ? (
-                    <Check className="w-4 h-4 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Phone Card */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#0e1628]/90 to-[#070b14]/95 border border-[#00d4ff]/25 backdrop-blur-xl shadow-lg hover:border-[#00d4ff]/50 transition-all group">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#00d4ff]/10 border border-[#00d4ff]/30 flex items-center justify-center text-[#00d4ff] shadow-[0_0_15px_rgba(0,212,255,0.2)]">
-                    <Phone className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
-                      Telephone / WhatsApp
-                    </span>
-                    <a
-                      href="tel:+916291023900"
-                      className="block font-mono text-sm sm:text-base font-semibold text-white group-hover:text-[#00d4ff] transition-colors"
-                    >
-                      +91 6291023900
-                    </a>
-                  </div>
-                </div>
-                <button
-                  onClick={() => handleCopy('+916291023900', 'phone')}
-                  className="p-2.5 rounded-lg bg-[#050508] border border-white/10 text-slate-300 hover:text-[#00d4ff] transition-colors"
-                  title="Copy telephone number"
-                  aria-label="Copy phone"
-                >
-                  {copiedType === 'phone' ? (
-                    <Check className="w-4 h-4 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Location & Live Clock Card */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#0e1628]/90 to-[#070b14]/95 border border-white/10 backdrop-blur-xl shadow-lg">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center text-slate-300">
-                    <MapPin className="w-6 h-6 text-[#ffd700]" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
-                      Citadel / Location
-                    </span>
-                    <div className="font-semibold text-white text-base">
-                      Kolkata, West Bengal, India
-                    </div>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="text-[10px] font-mono text-slate-400 flex items-center justify-end gap-1">
-                    <Clock className="w-3 h-3 text-[#00d4ff]" />
-                    <span>IST (UTC+5:30)</span>
-                  </div>
-                  <div className="font-mono text-xs sm:text-sm text-[#00d4ff] font-bold">
-                    {currentTime || '15:24 IST'}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Resume Download Box */}
-            <div className="p-6 rounded-2xl bg-[#090e1c] border border-[#d4af37]/30 flex items-center justify-between gap-4">
-              <div>
-                <h4 className="font-dragon text-base font-bold text-white">
-                  Offline Dossier / Resume
-                </h4>
-                <p className="text-xs text-slate-400 font-light mt-0.5">
-                  Download a PDF copy of my full academic &amp; technical credentials.
-                </p>
-              </div>
-              <a
-                href="/assets/Md_Raiyan_Iqbal_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#00d4ff] text-black font-semibold text-xs whitespace-nowrap shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:scale-105 transition-transform"
+          {/* Left Column: Direct Links & Info Cards */}
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {contactItems.map((item) => (
+              <div
+                key={item.key}
+                className="p-5 rounded-lg bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] transition-colors flex flex-col justify-between"
               >
-                Download PDF
-              </a>
-            </div>
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-9 h-9 rounded bg-[#090a0f] border border-[#1e2433] flex items-center justify-center">
+                      {item.icon}
+                    </div>
+                    {item.copyable && (
+                      <button
+                        onClick={() => handleCopy(item.copyValue || item.value, item.key)}
+                        className="p-1.5 rounded bg-[#090a0f] border border-[#1e2433] text-[#94a3b8] hover:text-white transition-colors cursor-pointer"
+                        title="Copy to clipboard"
+                        aria-label={`Copy ${item.label}`}
+                      >
+                        {copiedKey === item.key ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                    )}
+                  </div>
 
+                  <span className="text-[11px] font-body font-semibold uppercase tracking-wider text-[#94a3b8]">
+                    {item.label}
+                  </span>
+
+                  <div className="font-body text-xs sm:text-sm font-semibold text-white mt-1 break-all">
+                    {item.value}
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[#1e2433]">
+                  {item.actionUrl ? (
+                    <a
+                      href={item.actionUrl}
+                      target={item.actionUrl.startsWith('http') ? '_blank' : undefined}
+                      rel={item.actionUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3b82f6] hover:text-white transition-colors font-body"
+                    >
+                      <span>{item.actionText}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <span className="text-xs text-[#94a3b8] font-body">
+                      {item.actionText}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
 
-          {/* Right Column: Interactive Dispatch Form */}
-          <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-2xl bg-gradient-to-b from-[#0c1426]/95 to-[#070b14]/98 border border-[#d4af37]/30 shadow-2xl backdrop-blur-xl relative">
-              
-              <h3 className="font-dragon text-2xl font-bold text-white mb-2 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#ffd700]" />
-                <span>Send a Dispatch</span>
+          {/* Right Column: Direct Dispatch Inquiry Form */}
+          <div className="lg:col-span-6">
+            <div className="p-6 sm:p-8 rounded-lg bg-[#121520] border border-[#1e2433]">
+              <h3 className="font-lovelo text-xl sm:text-2xl font-bold text-white tracking-wide mb-2">
+                SEND A DIRECT MESSAGE
               </h3>
-              <p className="text-slate-400 text-sm font-light mb-8">
-                Fills directly to my inbox with a single click.
+              <p className="font-body text-xs sm:text-sm text-[#cbd5e1] mb-6">
+                Recruiters, hiring managers, and collaborators may send a direct inquiry below.
               </p>
 
-              {submitted && (
-                <div className="mb-6 p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 text-sm flex items-center gap-3">
-                  <Check className="w-5 h-5 text-emerald-400 shrink-0" />
+              {sent && (
+                <div className="mb-5 p-3.5 rounded bg-[#090a0f] border border-[#2563eb] text-xs font-body text-[#cbd5e1] flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>
-                    Your mail client has been opened! If it didn't open automatically, write directly to{' '}
-                    <strong className="text-white">mdraiyaniqbal097@gmail.com</strong>.
+                    Email client launched! You may also write directly to <strong className="text-white">mdraiyaniqbal097@gmail.com</strong>.
                   </span>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-mono uppercase tracking-wider text-slate-300">
+              <form onSubmit={handleSubmit} className="space-y-4 font-body">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-[#94a3b8]">
                       Your Name *
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Alex Vance"
+                      placeholder="e.g. Sarah Jenkins"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#050508]/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-[#00d4ff] focus:ring-1 focus:ring-[#00d4ff] transition-all text-sm font-sans"
+                      className="w-full px-3.5 py-2.5 rounded bg-[#090a0f] border border-[#1e2433] text-white placeholder-[#64748b] text-xs sm:text-sm focus:outline-none focus:border-[#3b82f6]"
                     />
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-mono uppercase tracking-wider text-slate-300">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-[#94a3b8]">
                       Your Email *
                     </label>
                     <input
                       type="email"
                       required
-                      placeholder="e.g. alex@company.com"
+                      placeholder="e.g. recruiter@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#050508]/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-[#00d4ff] focus:ring-1 focus:ring-[#00d4ff] transition-all text-sm font-sans"
+                      className="w-full px-3.5 py-2.5 rounded bg-[#090a0f] border border-[#1e2433] text-white placeholder-[#64748b] text-xs sm:text-sm focus:outline-none focus:border-[#3b82f6]"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono uppercase tracking-wider text-slate-300">
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[#94a3b8]">
                     Subject
                   </label>
                   <input
@@ -267,30 +229,30 @@ export default function Contact() {
                     placeholder="e.g. Software Engineering Internship Opportunity"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#050508]/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-[#ffd700] focus:ring-1 focus:ring-[#ffd700] transition-all text-sm font-sans"
+                    className="w-full px-3.5 py-2.5 rounded bg-[#090a0f] border border-[#1e2433] text-white placeholder-[#64748b] text-xs sm:text-sm focus:outline-none focus:border-[#3b82f6]"
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono uppercase tracking-wider text-slate-300">
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[#94a3b8]">
                     Message *
                   </label>
                   <textarea
                     rows={4}
                     required
-                    placeholder="Type your message, role inquiry, or discussion topic here..."
+                    placeholder="Detail the role, organization, or project inquiry..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#050508]/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-[#ffd700] focus:ring-1 focus:ring-[#ffd700] transition-all text-sm font-sans resize-none"
+                    className="w-full px-3.5 py-2.5 rounded bg-[#090a0f] border border-[#1e2433] text-white placeholder-[#64748b] text-xs sm:text-sm focus:outline-none focus:border-[#3b82f6] resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl font-semibold text-sm text-black bg-gradient-to-r from-[#ffd700] via-[#d4af37] to-[#00d4ff] shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_30px_rgba(0,212,255,0.6)] hover:brightness-110 active:scale-98 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 rounded text-xs font-semibold uppercase tracking-wider bg-[#2563eb] text-white hover:bg-[#1d4ed8] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Message via Portal</span>
+                  <span>Send Message</span>
                 </button>
               </form>
 
