@@ -1,6 +1,64 @@
-import { FileText, Mail, MapPin, Briefcase, GraduationCap, ArrowRight, ArrowDown } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Download, Mail, MapPin, Briefcase, GraduationCap, ArrowUpRight, ArrowDown } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './Icons';
 
 export default function Hero() {
+  const actionTabs = [
+    {
+      id: 'github',
+      label: 'Explore My GitHub',
+      href: 'https://github.com/raiyan07-tech',
+      isExternal: true,
+      icon: <GithubIcon className="w-4 h-4 text-[#3b82f6] shrink-0" />,
+      endIcon: <ArrowUpRight className="w-3.5 h-3.5 text-[#94a3b8] group-hover:text-[#3b82f6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />,
+    },
+    {
+      id: 'linkedin',
+      label: 'Explore My LinkedIn',
+      href: 'https://linkedin.com/in/md-raiyan-iqbal-120546401',
+      isExternal: true,
+      icon: <LinkedinIcon className="w-4 h-4 text-[#3b82f6] shrink-0" />,
+      endIcon: <ArrowUpRight className="w-3.5 h-3.5 text-[#94a3b8] group-hover:text-[#3b82f6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />,
+    },
+    {
+      id: 'resume',
+      label: 'Download Resume',
+      href: '/assets/Md_Raiyan_Iqbal_Resume.pdf',
+      download: 'Md_Raiyan_Iqbal_Resume.pdf',
+      isExternal: false,
+      icon: <Download className="w-4 h-4 text-[#3b82f6] shrink-0" />,
+      endIcon: <span className="text-[10px] text-[#94a3b8] font-body uppercase tracking-wider">PDF</span>,
+    },
+    {
+      id: 'contact',
+      label: 'Contact Me',
+      href: '#contact',
+      isExternal: false,
+      icon: <Mail className="w-4 h-4 text-[#3b82f6] shrink-0" />,
+      endIcon: <ArrowDown className="w-3.5 h-3.5 text-[#94a3b8] group-hover:text-[#3b82f6] group-hover:translate-y-0.5 transition-transform" />,
+    },
+  ];
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.08,
+        delayChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 8 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.3, ease: 'easeOut' },
+    },
+  };
+
   return (
     <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-28 border-b border-[#1e2433]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -63,34 +121,34 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <a
-                href="/assets/Md_Raiyan_Iqbal_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded text-sm font-semibold uppercase tracking-wider bg-[#2563eb] text-white hover:bg-[#1d4ed8] transition-colors shadow-sm"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Download Resume (PDF)</span>
-              </a>
-
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded text-sm font-medium text-white bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] transition-colors"
-              >
-                <span>View Projects</span>
-                <ArrowRight className="w-4 h-4 text-[#3b82f6]" />
-              </a>
-
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded text-sm font-medium text-[#cbd5e1] hover:text-white bg-[#090a0f] border border-[#1e2433] hover:border-[#3b82f6] transition-colors"
-              >
-                <Mail className="w-4 h-4 text-[#3b82f6]" />
-                <span>Contact Recruiter Line</span>
-              </a>
-            </div>
+            {/* Small Professional Action Tabs (Motion for React) */}
+            <motion.div
+              className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2 w-full max-w-2xl"
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              role="navigation"
+              aria-label="Quick Actions"
+            >
+              {actionTabs.map((tab) => (
+                <motion.a
+                  key={tab.id}
+                  href={tab.href}
+                  target={tab.isExternal ? '_blank' : undefined}
+                  rel={tab.isExternal ? 'noopener noreferrer' : undefined}
+                  download={tab.download}
+                  variants={itemVariants}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="group inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#121520] border border-[#1e2433] hover:border-[#3b82f6] hover:bg-[#151928] text-xs sm:text-sm font-body font-medium text-[#f1f5f9] transition-colors focus-visible:ring-2 focus-visible:ring-[#3b82f6] focus-visible:outline-none cursor-pointer shadow-sm"
+                  aria-label={tab.label}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                  {tab.endIcon}
+                </motion.a>
+              ))}
+            </motion.div>
 
           </div>
 

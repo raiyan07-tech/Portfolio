@@ -1,4 +1,4 @@
-import { Trophy, CheckCircle2, Flame, Award, Globe, Code2, BookOpen } from 'lucide-react';
+import { Trophy, Flame, Globe, Code2 } from 'lucide-react';
 
 export default function Achievements() {
   const achievements = [
@@ -9,16 +9,7 @@ export default function Achievements() {
       description:
         'Awarded 100 Days and 50 Days algorithmic problem-solving consistency badges for continuous practice in data structures, recursion, and search algorithms.',
       icon: <Flame className="w-5 h-5 text-[#3b82f6]" />,
-      stats: '100+ Days Consistent Practice',
-    },
-    {
-      title: 'ICSE Board Examination Distinction',
-      category: 'Academic Merit',
-      period: 'Secondary Education',
-      description:
-        'Secured 71.8% in the ICSE Science and Mathematics board examination with strong marks across quantitative, analytical, and scientific syllabi.',
-      icon: <Award className="w-5 h-5 text-[#3b82f6]" />,
-      stats: '71.8% Score Achieved',
+      stats: '100+ Days Practice',
     },
     {
       title: 'Multi-Language Algorithmic Benchmarking',
@@ -27,7 +18,7 @@ export default function Achievements() {
       description:
         'Successfully authored and benchmarked core algorithms across four distinct programming languages: Java, Python, C++, and C.',
       icon: <Code2 className="w-5 h-5 text-[#3b82f6]" />,
-      stats: '4 Language Implementations',
+      stats: '4 Languages Tested',
     },
     {
       title: 'Trilingual Professional Communication',
@@ -56,8 +47,8 @@ export default function Achievements() {
           <div className="w-12 h-1 bg-[#2563eb] mt-3" />
         </div>
 
-        {/* Achievements Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Achievements Grid - Responsive 3-column layout */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {achievements.map((item, idx) => (
             <div
               key={idx}
@@ -77,7 +68,7 @@ export default function Achievements() {
                   {item.category}
                 </span>
 
-                <h3 className="font-lovelo text-xl font-bold text-white tracking-wide mt-1 mb-2.5">
+                <h3 className="font-lovelo text-lg sm:text-xl font-bold text-white tracking-wide mt-1 mb-2.5">
                   {item.title}
                 </h3>
 

@@ -123,7 +123,7 @@ export default function ResumeSummary() {
                   <span className="text-[#94a3b8]">2023 – 2024</span>
                 </div>
                 <div className="text-[#cbd5e1] text-xs">
-                  12th Standard, ISC (Science Stream) — Score: 64%
+                  12th Standard, ISC (Science Stream)
                 </div>
               </div>
 
@@ -133,7 +133,7 @@ export default function ResumeSummary() {
                   <span className="text-[#94a3b8]">2021 – 2022</span>
                 </div>
                 <div className="text-[#cbd5e1] text-xs">
-                  10th Standard, ICSE (Science Stream) — Score: 71.8%
+                  10th Standard, ICSE (Science Stream)
                 </div>
               </div>
             </div>

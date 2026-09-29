@@ -1,4 +1,4 @@
-import { GraduationCap, Calendar, MapPin, BookOpen, Award } from 'lucide-react';
+import { GraduationCap, Calendar, MapPin, BookOpen } from 'lucide-react';
 
 export default function Education() {
   const educationList = [
@@ -24,10 +24,10 @@ export default function Education() {
       institution: 'Albany Hall Public School, Kolkata',
       degree: '12th Standard, ISC (Science Stream)',
       period: '2023 – 2024',
-      status: 'Score: 64%',
+      status: 'Completed',
       location: 'Kolkata, West Bengal, India',
       description:
-        'Higher secondary education focusing on advanced physical sciences, calculus, physics, chemistry, and introductory computer applications.',
+        'Higher secondary education focusing on advanced physical sciences, mathematics, physics, chemistry, and computer science fundamentals.',
       coursework: ['Mathematics', 'Physics', 'Chemistry', 'Computer Science'],
       current: false,
     },
@@ -35,10 +35,10 @@ export default function Education() {
       institution: 'Albany Hall Public School, Kolkata',
       degree: '10th Standard, ICSE (Science Stream)',
       period: '2021 – 2022',
-      status: 'Score: 71.8%',
+      status: 'Completed',
       location: 'Kolkata, West Bengal, India',
       description:
-        'Secondary school certificate examination with distinction in science and mathematics foundational curricula.',
+        'Secondary school education covering foundational sciences, mathematics, and computer applications.',
       coursework: ['Science', 'Mathematics', 'Computer Applications', 'English Literature'],
       current: false,
     },
