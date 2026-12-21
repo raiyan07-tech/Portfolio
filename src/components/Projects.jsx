@@ -57,6 +57,42 @@ export default function Projects() {
       ],
       techStack: ['SQL', 'Oracle DB', 'Database Design', 'Schema Normalization', 'Relational Integrity'],
     },
+    {
+      title: 'CollabDocs',
+      subtitle: 'Real-Time Collaborative Document Editor',
+      timeline: 'Personal Project',
+      role: 'Full-Stack Developer',
+      liveUrl: 'https://client-omega-woad-15.vercel.app',
+      githubUrl: 'https://github.com/raiyan07-tech/CollabDocs',
+      featured: false,
+      description:
+        'Production-grade collaborative document editor with real-time multi-user editing, live remote cursors, role-based sharing, version history, and autosave persistence.',
+      highlights: [
+        'Built real-time collaboration using Yjs CRDTs over WebSockets (y-websocket) with live remote cursors, presence tracking, and a Tiptap/ProseMirror rich-text editor.',
+        'Implemented JWT authentication with refresh-token rotation, role-based access control (Owner, Editor, Viewer), named version snapshots, and one-click rollback.',
+        'Persisted CRDT state and plain-text snapshots to PostgreSQL (Supabase) through Prisma with debounced autosave, and secured the Express API with Zod validation, bcrypt, Helmet, and rate limiting.',
+        'Documented REST and WebSocket services with OpenAPI/Swagger, and deployed the React client on Vercel with the Express/WebSocket server on Render.'
+      ],
+      techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Tiptap', 'Yjs', 'Express', 'WebSocket', 'PostgreSQL', 'Prisma', 'Supabase', 'Vercel', 'Render'],
+    },
+    {
+      title: 'Women Safety SOS',
+      subtitle: 'Nari-Suraksha — Offline-First BLE Mesh Distress App for Android & Web',
+      timeline: 'Hackinverse 1.0 | Team Broken Coders',
+      role: 'Android & Web Developer',
+      liveUrl: 'https://hackinverse-women-safety-sos-fronte.vercel.app/',
+      githubUrl: 'https://github.com/raiyan07-tech/hackinverse-women-safety-sos',
+      featured: false,
+      description:
+        'Offline-first safety app and web portal that sends SOS distress alerts through a multi-hop Bluetooth Low Energy mesh and Wi-Fi fallback, with no cellular data or internet required.',
+      highlights: [
+        'Built a Kotlin and Jetpack Compose Android app with a multi-hop BLE mesh relay (TTL-bounded hops, deduplication, battery-safe rate limits) and a Wi-Fi UDP fallback for internet-free SOS broadcasting.',
+        'Implemented multi-trigger SOS with a 3-second cancel window, shake detection, a decoy calculator with a secret PIN, two-way responder acknowledgements, and live GPS location sharing via SMS.',
+        'Added Room and DataStore persistence, an always-on background guardian service, local audio evidence capture, pre-cached safe zones, and a BLE diagnostics screen.',
+        'Created a responsive React and Tailwind CSS web portal with an interactive multi-phone mesh simulator, and added unit tests for the mesh, packet codec, and shake-detection engines.'
+      ],
+      techStack: ['Kotlin', 'Jetpack Compose', 'Android BLE', 'Wi-Fi UDP Mesh', 'Room', 'DataStore', 'Coroutines', 'Material 3', 'React', 'Tailwind CSS', 'Vite'],
+    },
   ];
 
   return (

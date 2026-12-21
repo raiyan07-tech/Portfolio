@@ -211,6 +211,66 @@ export default function ResumeSummary() {
                 </a>
               </div>
             </div>
+
+            <div className="mt-6">
+              <div className="flex justify-between font-semibold text-white text-xs sm:text-sm">
+                <span>CollabDocs – Real-Time Collaborative Document Editor</span>
+                <span className="text-[#94a3b8]">Personal Project</span>
+              </div>
+              <ul className="list-disc list-inside mt-2 space-y-1 text-xs sm:text-sm text-[#cbd5e1]">
+                <li>Built a real-time collaborative document editor with React, TypeScript, Vite, Tailwind CSS, and a Tiptap/ProseMirror editor synced through Yjs CRDTs over WebSockets.</li>
+                <li>Implemented JWT authentication with refresh-token rotation, role-based access control (Owner, Editor, Viewer), version-history snapshots with rollback, and autosave persistence via Express, Prisma, and PostgreSQL (Supabase).</li>
+                <li>Secured the API with Zod validation, bcrypt, Helmet, rate limiting, and CORS allowlists; added unit tests and OpenAPI/Swagger docs, and deployed on Vercel and Render.</li>
+              </ul>
+              <div className="mt-2 text-xs flex flex-wrap gap-x-4 gap-y-1">
+                <a
+                  href="https://github.com/raiyan07-tech/CollabDocs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#3b82f6] hover:underline"
+                >
+                  GitHub: github.com/raiyan07-tech/CollabDocs
+                </a>
+                <a
+                  href="https://client-omega-woad-15.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#3b82f6] hover:underline"
+                >
+                  Live: client-omega-woad-15.vercel.app
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <div className="flex justify-between font-semibold text-white text-xs sm:text-sm">
+                <span>Women Safety SOS (Nari-Suraksha) – Offline-First BLE Mesh Distress App</span>
+                <span className="text-[#94a3b8]">Hackinverse 1.0 | Team Broken Coders</span>
+              </div>
+              <ul className="list-disc list-inside mt-2 space-y-1 text-xs sm:text-sm text-[#cbd5e1]">
+                <li>Built an offline-first Android app in Kotlin and Jetpack Compose with a multi-hop Bluetooth Low Energy mesh, Wi-Fi UDP fallback, and no internet or cellular data required.</li>
+                <li>Implemented multi-trigger SOS with a 3-second cancel window, shake detection, a decoy calculator with a secret PIN, two-way responder acknowledgements, and live GPS location sharing via SMS.</li>
+                <li>Added Room and DataStore persistence, an always-on background service, local audio evidence capture, pre-cached safe zones, and a BLE diagnostics screen; built a React and Tailwind CSS web simulator with unit tests for the mesh and detection engines.</li>
+              </ul>
+              <div className="mt-2 text-xs flex flex-wrap gap-x-4 gap-y-1">
+                <a
+                  href="https://github.com/raiyan07-tech/hackinverse-women-safety-sos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#3b82f6] hover:underline"
+                >
+                  GitHub: github.com/raiyan07-tech/hackinverse-women-safety-sos
+                </a>
+                <a
+                  href="https://hackinverse-women-safety-sos-fronte.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#3b82f6] hover:underline"
+                >
+                  Live: hackinverse-women-safety-sos-fronte.vercel.app
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Section: Certifications */}
