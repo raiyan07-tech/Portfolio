@@ -52,10 +52,10 @@ export default function Intro() {
     const lengths = paths.map((path) => path.getTotalLength());
     const totalLength = lengths.reduce((sum, len) => sum + len, 0);
 
-    // Timing: start at 0.5s, finish drawing at 6.0s.
-    const startDelay = 500;
-    const totalDrawTime = 5500;
-    const strokeGap = 40;
+    // Timing: start at 0.15s, finish drawing at 2.35s.
+    const startDelay = 150;
+    const totalDrawTime = 2200;
+    const strokeGap = 18;
     const totalGap = strokeGap * (paths.length - 1);
     const activeDrawTime = totalDrawTime - totalGap;
 
@@ -93,7 +93,7 @@ export default function Intro() {
         }
         .intro-subtitle {
           opacity: 0;
-          animation: intro-subtitle-fade 0.7s ease-out 6.5s forwards;
+          animation: intro-subtitle-fade 0.45s ease-out 2.45s forwards;
         }
       `}</style>
 
@@ -126,12 +126,12 @@ export default function Intro() {
           </g>
         </svg>
 
-        <div className="intro-subtitle mt-2 sm:mt-4">
+        <div className="intro-subtitle mt-0 sm:mt-1">
           <span
             className="block text-center text-[10px] sm:text-xs md:text-sm tracking-[0.32em] text-white/80 uppercase"
             style={{ fontFamily: subtitleFont }}
           >
-            FULL STACK DEVELOPER
+            MERN STACK DEVELOPER
           </span>
         </div>
       </div>

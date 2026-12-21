@@ -86,12 +86,13 @@ export default function About() {
                 PROFILE SUMMARY
               </h3>
               <p className="font-body text-[#cbd5e1] text-base leading-relaxed">
-                Third-year B.Tech Computer Science &amp; Engineering student at Aliah University with a solid foundation
-                in full-stack and back-end web development, including <strong className="text-white font-medium">JavaScript, React.js, Java, and Spring Boot</strong>.
+                Third-year B.Tech Computer Science &amp; Engineering student at Aliah University and aspiring MERN Stack Developer
+                with a solid foundation in web development using <strong className="text-white font-medium">Java, JavaScript (ES6+), React.js, Express.js, HTML5, and CSS3</strong>.
               </p>
               <p className="font-body text-[#cbd5e1] text-base leading-relaxed">
-                Familiar with relational databases (<strong className="text-white font-medium">SQL, Oracle DB</strong>), REST API development,
-                back-end architecture, and blockchain fundamentals. Eager to apply and further develop practical software
+                Experienced in building interactive web applications, <strong className="text-white font-medium">REST API development, back-end architecture,</strong> and
+                core <strong className="text-white font-medium">data structures &amp; algorithms</strong>, with projects spanning real-time collaborative editing,
+                data visualization, and offline-first safety applications. Eager to apply and further develop practical software
                 development skills through an internship or entry-level opportunity.
               </p>
             </motion.div>

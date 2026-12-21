@@ -2,7 +2,6 @@ import { useState, useRef } from 'react';
 import { motion } from 'motion/react';
 import { 
   Code, 
-  Database, 
   Cpu, 
   Layers, 
   Terminal, 
@@ -36,20 +35,6 @@ export default function Skills() {
       icon: <Terminal className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
-      id: 'springboot',
-      name: 'Spring Boot',
-      category: 'Languages & Frameworks',
-      categoryKey: 'languages',
-      summary: 'Enterprise Java framework for building production-ready RESTful web services and backend APIs.',
-      details: [
-        'REST Controller, Service, and Repository layered architecture',
-        'Dependency Injection and Inversion of Control (IoC)',
-        'Spring Data JPA and Hibernate for ORM persistence',
-        'Application configuration and secure endpoint management'
-      ],
-      icon: <Layers className="w-5 h-5 text-[#3b82f6]" />,
-    },
-    {
       id: 'react',
       name: 'React.js',
       category: 'Languages & Frameworks',
@@ -78,18 +63,18 @@ export default function Skills() {
       icon: <Code className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
-      id: 'python',
-      name: 'Python',
+      id: 'express',
+      name: 'Express.js',
       category: 'Languages & Frameworks',
       categoryKey: 'languages',
-      summary: 'High-level versatile language utilized for backend APIs, data pipelines, and algorithm implementations.',
+      summary: 'Minimalist, flexible web application framework for building RESTful APIs and server-side middleware.',
       details: [
-        'FastAPI framework for asynchronous web API development',
-        'Data extraction and processing using the FastF1 library',
-        'Algorithmic problem solving and data structure scripts',
-        'Package and virtual environment management'
+        'Routing, HTTP request/response handling, and RESTful API endpoints',
+        'Middleware chaining for authentication, validation, and error handling',
+        'Security practices including Helmet, CORS configuration, and rate limiting',
+        'Modular controller-service architecture and JSON payload processing'
       ],
-      icon: <Terminal className="w-5 h-5 text-[#3b82f6]" />,
+      icon: <Layers className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
       id: 'htmlcss',
@@ -104,36 +89,6 @@ export default function Skills() {
         'Cross-browser compatibility and responsive viewport adaptation'
       ],
       icon: <Layers className="w-5 h-5 text-[#3b82f6]" />,
-    },
-
-    // Databases
-    {
-      id: 'sql',
-      name: 'SQL',
-      category: 'Databases',
-      categoryKey: 'databases',
-      summary: 'Structured Query Language for relational database querying, schema definition, and manipulation.',
-      details: [
-        'Relational schema design, primary/foreign key constraints',
-        'Complex JOIN queries (INNER, LEFT, RIGHT, FULL)',
-        'Subqueries, aggregate functions (GROUP BY, HAVING), and views',
-        'ACID transactions and relational data normalization (1NF to 3NF)'
-      ],
-      icon: <Database className="w-5 h-5 text-[#3b82f6]" />,
-    },
-    {
-      id: 'oracledb',
-      name: 'Oracle DB',
-      category: 'Databases',
-      categoryKey: 'databases',
-      summary: 'Enterprise relational database management system for secure and high-capacity data storage.',
-      details: [
-        'Enterprise database architecture and relational table management',
-        'Data integrity constraints and index creation',
-        'SQL query optimization and transaction management',
-        'Coursework-grounded academic database administration'
-      ],
-      icon: <Database className="w-5 h-5 text-[#3b82f6]" />,
     },
 
     // Concepts & Architecture
@@ -166,20 +121,6 @@ export default function Skills() {
       icon: <Layers className="w-5 h-5 text-[#3b82f6]" />,
     },
     {
-      id: 'blockchain',
-      name: 'Blockchain Fundamentals',
-      category: 'Concepts & Architecture',
-      categoryKey: 'concepts',
-      summary: 'Theoretical and practical fundamentals of distributed ledgers and cryptographic mechanisms.',
-      details: [
-        'Decentralized ledger architecture and peer-to-peer networking',
-        'Cryptographic hashing (SHA-256) and public/private key cryptography',
-        'Consensus mechanisms (Proof of Work, Proof of Stake)',
-        'Smart contract principles and decentralized application basics'
-      ],
-      icon: <Cpu className="w-5 h-5 text-[#3b82f6]" />,
-    },
-    {
       id: 'dsa',
       name: 'Data Structures & Algorithms',
       category: 'Concepts & Architecture',
@@ -198,7 +139,6 @@ export default function Skills() {
   const categories = [
     { key: 'all', label: 'All Technical Skills' },
     { key: 'languages', label: 'Languages & Frameworks' },
-    { key: 'databases', label: 'Databases' },
     { key: 'concepts', label: 'Concepts & Architecture' },
   ];
 

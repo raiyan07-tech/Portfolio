@@ -96,16 +96,17 @@ export default function Hero() {
                 MD RAIYAN IQBAL
               </h1>
               <p className="font-body text-xl sm:text-2xl text-[#3b82f6] font-medium tracking-normal">
-                Full-Stack &amp; Back-End Software Developer
+                MERN STACK DEVELOPER
               </p>
             </div>
 
             {/* Professional Summary Statement */}
             <p className="font-body text-[#cbd5e1] text-base sm:text-lg leading-relaxed max-w-2xl">
               Third-year B.Tech Computer Science &amp; Engineering student at <strong className="text-white font-medium">Aliah University, Kolkata</strong> (2024–2028).
-              Focused on constructing robust backend services with <strong className="text-white font-medium">Java &amp; Spring Boot</strong>,
-              interactive web applications with <strong className="text-white font-medium">React.js &amp; JavaScript</strong>,
-              and structured data layers with <strong className="text-white font-medium">SQL &amp; Oracle DB</strong>.
+              Focused on building modern full-stack web applications using the <strong className="text-white font-medium">MERN stack</strong>,
+              developing interactive user interfaces with <strong className="text-white font-medium">React.js &amp; JavaScript</strong>,
+              creating backend functionality with <strong className="text-white font-medium">Express.js</strong>,
+              and managing structured application data using <strong className="text-white font-medium">MongoDB</strong>.
             </p>
 
             {/* Quick Professional Fact Pills */}
@@ -130,7 +131,7 @@ export default function Hero() {
                 <Briefcase className="w-4 h-4 text-[#3b82f6] shrink-0" />
                 <div>
                   <div className="text-[11px] uppercase font-semibold text-[#94a3b8] font-body">Core Stack</div>
-                  <div className="text-xs sm:text-sm font-medium text-white font-body">Java, Spring Boot, React</div>
+                  <div className="text-xs sm:text-sm font-medium text-white font-body">MERN Stack (MongoDB, Express.js, React.js)</div>
                 </div>
               </div>
             </div>

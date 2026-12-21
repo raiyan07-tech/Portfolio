@@ -18,7 +18,7 @@ export default function App() {
   const [showIntro, setShowIntro] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowIntro(false), 8700);
+    const timer = setTimeout(() => setShowIntro(false), 3800);
     return () => clearTimeout(timer);
   }, []);
 

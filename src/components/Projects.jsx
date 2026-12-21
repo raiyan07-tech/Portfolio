@@ -24,40 +24,6 @@ export default function Projects() {
       techStack: ['Python', 'FastAPI', 'FastF1', 'JavaScript', 'Node.js', 'Chart.js', 'HTML5', 'CSS3', 'Render', 'GitHub Pages'],
     },
     {
-      title: 'Algorithmic Search & Data Structures Suite',
-      subtitle: 'Core Computational Logic & Performance Benchmarking',
-      timeline: 'Academic Engineering Assignment',
-      role: 'Systems Developer',
-      liveUrl: null,
-      githubUrl: 'https://github.com/raiyan07-tech',
-      featured: false,
-      description:
-        'Comprehensive multi-language algorithmic repository benchmarking searching and sorting algorithms with interactive computational visualizers.',
-      highlights: [
-        'Implemented iterative and recursive Binary Search, Linear Search, MergeSort, QuickSort, and HeapSort.',
-        'Implemented in Java, Python, C++, and C with comparative runtime complexity analysis.',
-        'Constructed interactive browser-based algorithmic visualizers utilizing vanilla JavaScript and semantic HTML5.'
-      ],
-      techStack: ['Java', 'C++', 'Python', 'C', 'Algorithms', 'Data Structures', 'Big-O Analysis', 'HTML5'],
-    },
-    {
-      title: 'Relational Database Schema & Query Engine',
-      subtitle: 'Structured Academic & College Management Database',
-      timeline: 'Database Systems Coursework',
-      role: 'Database Engineer',
-      liveUrl: null,
-      githubUrl: 'https://github.com/raiyan07-tech',
-      featured: false,
-      description:
-        'Normalized relational database management schema engineered for college administration, course scheduling, and student tracking.',
-      highlights: [
-        'Designed normalized relational entity schemas conforming to 3rd Normal Form (3NF) to eliminate data redundancy.',
-        'Authored optimized SQL queries featuring multi-table INNER/LEFT JOINs, subqueries, and aggregate grouping.',
-        'Enforced referential integrity, primary/foreign key constraints, and performance indexes in SQL and Oracle DB.'
-      ],
-      techStack: ['SQL', 'Oracle DB', 'Database Design', 'Schema Normalization', 'Relational Integrity'],
-    },
-    {
       title: 'CollabDocs',
       subtitle: 'Real-Time Collaborative Document Editor',
       timeline: 'Personal Project',

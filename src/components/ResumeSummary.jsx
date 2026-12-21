@@ -120,11 +120,12 @@ export default function ResumeSummary() {
               Profile Summary
             </h4>
             <p className="text-sm text-[#cbd5e1] leading-relaxed">
-              Third-year B.Tech Computer Science &amp; Engineering student with a foundation in full-stack and
-              back-end web development, including JavaScript, React.js, Java, and Spring Boot. Familiar with
-              relational databases (SQL, Oracle DB), REST API development, back-end architecture, and blockchain
-              fundamentals. Eager to apply and further develop practical software development skills through an
-              internship or entry-level opportunity.
+              Third-year B.Tech Computer Science &amp; Engineering student and aspiring MERN Stack Developer
+              with a foundation in web development using Java, JavaScript (ES6+), React.js, Express.js, HTML5,
+              and CSS3. Familiar with REST API development, back-end architecture, and data structures &amp;
+              algorithms, with projects spanning real-time collaborative editing, data visualization, and
+              offline-first safety applications. Eager to apply and further develop practical software
+              development skills through an internship or entry-level opportunity.
             </p>
           </div>
 
