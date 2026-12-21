@@ -78,7 +78,7 @@ export default function ResumeSummary() {
               MD RAIYAN IQBAL
             </h3>
             <p className="text-sm font-medium text-[#3b82f6] mb-3">
-              Computer Science &amp; Engineering Undergraduate • Full-Stack &amp; Backend Developer
+              Computer Science &amp; Engineering Undergraduate • MERN Stack Developer
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#cbd5e1]">
               <span className="flex items-center gap-1.5">
@@ -120,12 +120,11 @@ export default function ResumeSummary() {
               Profile Summary
             </h4>
             <p className="text-sm text-[#cbd5e1] leading-relaxed">
-              Third-year B.Tech Computer Science &amp; Engineering student and aspiring MERN Stack Developer
-              with a foundation in web development using Java, JavaScript (ES6+), React.js, Express.js, HTML5,
-              and CSS3. Familiar with REST API development, back-end architecture, and data structures &amp;
-              algorithms, with projects spanning real-time collaborative editing, data visualization, and
-              offline-first safety applications. Eager to apply and further develop practical software
-              development skills through an internship or entry-level opportunity.
+              Computer Science Engineering undergraduate and MERN Stack Developer focused on building modern,
+              responsive, and scalable web applications. Skilled in developing interactive user interfaces using
+              React.js and JavaScript, building backend functionality with Express.js, and managing application
+              data using MongoDB. Passionate about creating practical solutions, exploring modern web
+              technologies, and continuously improving development skills.
             </p>
           </div>
 
@@ -174,13 +173,13 @@ export default function ResumeSummary() {
             </h4>
             <div className="space-y-2 text-xs sm:text-sm text-[#cbd5e1]">
               <div>
-                <strong className="text-white">Languages &amp; Frameworks:</strong> JavaScript, React.js, Java, Spring Boot, Python, HTML5, CSS3.
+                <strong className="text-white">Languages &amp; Frameworks:</strong> JavaScript (ES6+), React.js, Express.js, Java, HTML5, CSS3.
               </div>
               <div>
-                <strong className="text-white">Databases:</strong> SQL, Oracle DB.
+                <strong className="text-white">Databases:</strong> MongoDB.
               </div>
               <div>
-                <strong className="text-white">Concepts:</strong> REST API Development, Back-End Architecture, Blockchain Fundamentals, Data Structures &amp; Algorithms, Object-Oriented Programming (OOP).
+                <strong className="text-white">Concepts:</strong> REST API Development, Back-End Architecture, Data Structures &amp; Algorithms, Object-Oriented Programming (OOP).
               </div>
             </div>
           </div>
