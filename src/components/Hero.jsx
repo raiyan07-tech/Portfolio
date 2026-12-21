@@ -180,7 +180,7 @@ export default function Hero() {
                   <img
                     src="/assets/raiyan_avatar.jpg"
                     alt="Md Raiyan Iqbal - Profile Photograph"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-center"
                     loading="eager"
                   />
                 </div>
